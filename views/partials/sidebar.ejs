@@ -1,0 +1,52 @@
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="sidebar bg-light border-end">
+                    <nav class="nav flex-column">
+                        <a class="nav-link <%= currentPage === 'dashboard' ? 'active' : '' %>" href="/admin">
+                            <i class="bi bi-speedometer2"></i>Dashboard
+                        </a>
+
+                        <!-- Student Management -->
+                        <h6 class="sidebar-heading">Student Management</h6>
+                        <a class="nav-link <%= currentPage === 'students' ? 'active' : '' %>" href="/admin/students">
+                            <i class="bi bi-mortarboard"></i>Students
+                        </a>
+                        <a class="nav-link <%= currentPage === 'nursery' ? 'active' : '' %>" href="/admin/nursery">
+                            <i class="bi bi-baby"></i>Nursery
+                        </a>
+
+                        <!-- Staff Management -->
+                        <h6 class="sidebar-heading">Staff Management</h6>
+                        <a class="nav-link <%= currentPage === 'staff' ? 'active' : '' %>" href="/admin/staff">
+                            <i class="bi bi-person-badge"></i>School Staff
+                        </a>
+                        <a class="nav-link <%= currentPage === 'cleaners' ? 'active' : '' %>" href="/admin/cleaners">
+                            <i class="bi bi-broom"></i>Cleaners
+                        </a>
+                        <a class="nav-link <%= currentPage === 'transport' ? 'active' : '' %>" href="/admin/transport">
+                            <i class="bi bi-bus-front"></i>Transport Staff
+                        </a>
+
+                        <!-- Academic Management -->
+                        <h6 class="sidebar-heading">Academic Management</h6>
+                        <a class="nav-link <%= currentPage === 'blog' ? 'active' : '' %>" href="/admin/blog">
+                            <i class="bi bi-journal-text"></i>Blog
+                        </a>
+                        <a class="nav-link <%= currentPage === 'gallery' ? 'active' : '' %>" href="/admin/gallery">
+                            <i class="bi bi-images"></i>Gallery
+                        </a>
+                        <a class="nav-link <%= currentPage === 'schedules' ? 'active' : '' %>" href="/admin/schedules">
+                            <i class="bi bi-calendar-event"></i>Schedules
+                        </a>
+                        <a class="nav-link <%= currentPage === 'settings' ? 'active' : '' %>" href="/admin/settings">
+                            <i class="bi bi-gear"></i>Settings
+                        </a>
+
+                        <!-- Account -->
+                        <h6 class="sidebar-heading">Account</h6>
+                        <a class="nav-link <%= currentPage === 'profile' ? 'active' : '' %>" href="/admin/profile">
+                            <i class="bi bi-person-circle"></i>Profile
+                        </a>
+                    </nav>
+                </div>
+            </div>

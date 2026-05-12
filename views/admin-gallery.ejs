@@ -1,0 +1,595 @@
+<%- include('partials/header', { currentPage: 'gallery' }) %>
+  <%- include('partials/sidebar', { currentPage: 'gallery' }) %>
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 px-4 main-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">
+          <i class="bi bi-images me-2"></i>Gallery Management
+        </h1>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addImageModal">
+          <i class="bi bi-plus-circle me-2"></i>Add New Image
+        </button>
+      </div>
+
+      <!-- Success/Error Messages -->
+      <% if (message) { %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <div><%= message %></div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+
+      <% if (error) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <div><%= error %></div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+
+      <!-- Gallery Stats -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="card bg-primary text-white">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="card-title mb-1">Total Images</h5>
+                  <h2 class="mb-0 fw-bold" id="totalImages">0</h2>
+                </div>
+                <div class="opacity-75">
+                  <i class="bi bi-image fs-1"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-success text-white">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="card-title mb-1">Campus</h5>
+                  <h2 class="mb-0 fw-bold" id="campusImages">0</h2>
+                </div>
+                <div class="opacity-75">
+                  <i class="bi bi-building fs-1"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-info text-white">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="card-title mb-1">Events</h5>
+                  <h2 class="mb-0 fw-bold" id="eventsImages">0</h2>
+                </div>
+                <div class="opacity-75">
+                  <i class="bi bi-calendar-event fs-1"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-warning text-white">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="card-title mb-1">Sports</h5>
+                  <h2 class="mb-0 fw-bold" id="sportsImages">0</h2>
+                </div>
+                <div class="opacity-75">
+                  <i class="bi bi-trophy fs-1"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Images Grid -->
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Gallery Images</h5>
+        </div>
+        <div class="card-body">
+          <!-- Filter Tabs -->
+          <ul class="nav nav-tabs mb-4" id="galleryTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all" type="button" role="tab">
+                All Images
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="campus-tab" data-bs-toggle="tab" data-bs-target="#campus" type="button" role="tab">
+                Campus
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="events-tab" data-bs-toggle="tab" data-bs-target="#events" type="button" role="tab">
+                Events
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="sports-tab" data-bs-toggle="tab" data-bs-target="#sports" type="button" role="tab">
+                Sports
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="academics-tab" data-bs-toggle="tab" data-bs-target="#academics" type="button" role="tab">
+                Academics
+              </button>
+            </li>
+          </ul>
+
+          <!-- Tab Content -->
+          <div class="tab-content" id="galleryTabContent">
+            <div class="tab-pane fade show active" id="all" role="tabpanel">
+              <div class="row g-3" id="allImagesGrid">
+                <!-- Images will be loaded here -->
+              </div>
+            </div>
+            <div class="tab-pane fade" id="campus" role="tabpanel">
+              <div class="row g-3" id="campusImagesGrid">
+                <!-- Campus images will be loaded here -->
+              </div>
+            </div>
+            <div class="tab-pane fade" id="events" role="tabpanel">
+              <div class="row g-3" id="eventsImagesGrid">
+                <!-- Events images will be loaded here -->
+              </div>
+            </div>
+            <div class="tab-pane fade" id="sports" role="tabpanel">
+              <div class="row g-3" id="sportsImagesGrid">
+                <!-- Sports images will be loaded here -->
+              </div>
+            </div>
+            <div class="tab-pane fade" id="academics" role="tabpanel">
+              <div class="row g-3" id="academicsImagesGrid">
+                <!-- Academics images will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Image Modal -->
+    <div class="modal fade" id="addImageModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Add New Gallery Image</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <form action="/admin/gallery/add" method="POST" enctype="multipart/form-data" id="addImageForm" class="needs-validation" novalidate>
+            <div class="modal-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="imageTitle" class="form-label">Title *</label>
+                    <input type="text" class="form-control" id="imageTitle" name="title" required minlength="3" maxlength="255">
+                    <div class="invalid-feedback">
+                      Please provide a valid title (minimum 3 characters).
+                    </div>
+                    <div class="form-text">Enter a descriptive title for the image</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="imageCategory" class="form-label">Category *</label>
+                    <select class="form-select" id="imageCategory" name="category" required>
+                      <option value="">Select Category</option>
+                      <option value="campus">Campus</option>
+                      <option value="events">Events</option>
+                      <option value="sports">Sports</option>
+                      <option value="academics">Academics</option>
+                    </select>
+                    <div class="invalid-feedback">
+                      Please select a category.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="imageDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="imageDescription" name="description" rows="3" maxlength="1000"></textarea>
+                <div class="form-text">Optional: Add a brief description (max 1000 characters)</div>
+                <div class="valid-feedback">
+                  Looks good!
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="imageFile" class="form-label">Image File *</label>
+                <input type="file" class="form-control" id="imageFile" name="image" accept="image/*" required>
+                <div class="invalid-feedback">
+                  Please select a valid image file.
+                </div>
+                <div class="form-text">Supported formats: JPG, PNG, GIF, WebP. Max size: 5MB</div>
+              </div>
+              <div class="mb-3">
+                <label for="imagePreview" class="form-label">Preview</label>
+                <div id="imagePreview" class="border rounded p-3 text-center bg-light" style="min-height: 200px;">
+                  <i class="bi bi-image fs-1 text-muted"></i>
+                  <p class="text-muted mb-0">Image preview will appear here</p>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                <i class="bi bi-upload me-2"></i>Upload Image
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Image Modal -->
+    <div class="modal fade" id="editImageModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Image Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <form action="/admin/gallery/edit" method="POST" id="editImageForm" class="needs-validation" novalidate>
+            <input type="hidden" id="editImageId" name="id">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="editImageTitle" class="form-label">Title *</label>
+                <input type="text" class="form-control" id="editImageTitle" name="title" required minlength="3" maxlength="255">
+                <div class="invalid-feedback">
+                  Please provide a valid title (minimum 3 characters).
+                </div>
+                <div class="form-text">Enter a descriptive title for the image</div>
+              </div>
+              <div class="mb-3">
+                <label for="editImageCategory" class="form-label">Category *</label>
+                <select class="form-select" id="editImageCategory" name="category" required>
+                  <option value="">Select Category</option>
+                  <option value="campus">Campus</option>
+                  <option value="events">Events</option>
+                  <option value="sports">Sports</option>
+                  <option value="academics">Academics</option>
+                </select>
+                <div class="invalid-feedback">
+                  Please select a category.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="editImageDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="editImageDescription" name="description" rows="3" maxlength="1000"></textarea>
+                <div class="form-text">Optional: Add a brief description (max 1000 characters)</div>
+                <div class="valid-feedback">
+                  Looks good!
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="editSubmitBtn">
+                <i class="bi bi-save me-2"></i>Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  <%- include('partials/footer') %>
+
+  <style>
+    .gallery-image-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-image-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    
+    .gallery-image-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .gallery-image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .gallery-image-card:hover .gallery-image-overlay {
+      opacity: 1;
+    }
+    
+    .gallery-image-actions {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .gallery-image-actions .btn {
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    
+    .image-preview img {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 8px;
+    }
+  </style>
+
+  <script>
+    // Bootstrap 5 Form Validation
+    (function () {
+      'use strict'
+    
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.querySelectorAll('.needs-validation')
+    
+      // Loop over them and prevent submission
+      Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+    
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+
+    // Load gallery images from database
+    async function loadGalleryImages() {
+      try {
+        const response = await fetch('/admin/gallery/api');
+        const images = await response.json();
+
+        // Update stats
+        document.getElementById('totalImages').textContent = images.length;
+        document.getElementById('campusImages').textContent = images.filter(img => img.category === 'campus').length;
+        document.getElementById('eventsImages').textContent = images.filter(img => img.category === 'events').length;
+        document.getElementById('sportsImages').textContent = images.filter(img => img.category === 'sports').length;
+
+        // Render images
+        renderGalleryImages(images);
+      } catch (error) {
+        console.error('Error loading gallery images:', error);
+        // Show error message
+        const allGrid = document.getElementById('allImagesGrid');
+        allGrid.innerHTML = '<div class="col-12"><div class="alert alert-warning">Error loading images. Please try again.</div></div>';
+      }
+    }
+
+    function renderGalleryImages(images) {
+      const allGrid = document.getElementById('allImagesGrid');
+      const campusGrid = document.getElementById('campusImagesGrid');
+      const eventsGrid = document.getElementById('eventsImagesGrid');
+      const sportsGrid = document.getElementById('sportsImagesGrid');
+      const academicsGrid = document.getElementById('academicsImagesGrid');
+
+      // Clear existing content
+      allGrid.innerHTML = '';
+      campusGrid.innerHTML = '';
+      eventsGrid.innerHTML = '';
+      sportsGrid.innerHTML = '';
+      academicsGrid.innerHTML = '';
+
+      if (images.length === 0) {
+        allGrid.innerHTML = '<div class="col-12"><div class="alert alert-info">No images found. Add your first image!</div></div>';
+        return;
+      }
+
+      images.forEach(image => {
+        const imageCard = createImageCard(image);
+        allGrid.appendChild(imageCard.cloneNode(true));
+        
+        if (image.category === 'campus') campusGrid.appendChild(imageCard);
+        if (image.category === 'events') eventsGrid.appendChild(imageCard);
+        if (image.category === 'sports') sportsGrid.appendChild(imageCard);
+        if (image.category === 'academics') academicsGrid.appendChild(imageCard);
+      });
+    }
+
+    function createImageCard(image) {
+      const col = document.createElement('div');
+      col.className = 'col-md-6 col-lg-4';
+      
+      col.innerHTML = `
+        <div class="gallery-image-card">
+          <img src="/images/${image.filename}" alt="${image.title}">
+          <div class="gallery-image-overlay">
+            <div class="gallery-image-actions">
+              <button class="btn btn-sm btn-info" onclick="editImage(${image.id})">
+                <i class="bi bi-pencil"></i> Edit
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="deleteImage(${image.id})">
+                <i class="bi bi-trash"></i> Delete
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card-body p-2">
+          <h6 class="card-title mb-1">${image.title}</h6>
+          <p class="card-text small text-muted mb-1">${image.description || 'No description'}</p>
+          <span class="badge bg-primary">${image.category}</span>
+          <div class="small text-muted mt-1">
+            <i class="bi bi-clock"></i> ${new Date(image.created_at).toLocaleDateString()}
+          </div>
+        </div>
+      `;
+      
+      return col;
+    }
+
+    async function editImage(id) {
+      try {
+        const response = await fetch(`/admin/gallery/api/${id}`);
+        const image = await response.json();
+
+        // Load image data into edit modal
+        document.getElementById('editImageId').value = image.id;
+        document.getElementById('editImageTitle').value = image.title;
+        document.getElementById('editImageCategory').value = image.category;
+        document.getElementById('editImageDescription').value = image.description || '';
+        
+        // Reset validation state
+        const editForm = document.getElementById('editImageForm');
+        editForm.classList.remove('was-validated');
+        
+        const modal = new bootstrap.Modal(document.getElementById('editImageModal'));
+        modal.show();
+      } catch (error) {
+        console.error('Error loading image data:', error);
+        alert('Error loading image data');
+      }
+    }
+
+    async function deleteImage(id) {
+      if (confirm('Are you sure you want to delete this image?')) {
+        try {
+          const response = await fetch(`/admin/gallery/delete/${id}`, {
+            method: 'POST'
+          });
+          
+          const result = await response.json();
+          
+          if (result.success) {
+            alert('Image deleted successfully!');
+            loadGalleryImages(); // Reload the gallery
+          } else {
+            alert('Error deleting image: ' + result.message);
+          }
+        } catch (error) {
+          console.error('Error deleting image:', error);
+          alert('Error deleting image');
+        }
+      }
+    }
+
+    // Enhanced file validation and preview
+    document.getElementById('imageFile')?.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      const preview = document.getElementById('imagePreview');
+      const maxSize = 5 * 1024 * 1024; // 5MB
+      const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+      
+      // Reset validation
+      this.classList.remove('is-valid', 'is-invalid');
+      
+      if (file) {
+        // Validate file type
+        if (!allowedTypes.includes(file.type)) {
+          this.classList.add('is-invalid');
+          preview.innerHTML = `
+            <div class="text-danger">
+              <i class="bi bi-exclamation-triangle fs-1"></i>
+              <p class="mb-0">Invalid file type. Please upload JPG, PNG, GIF, or WebP images.</p>
+            </div>
+          `;
+          return;
+        }
+        
+        // Validate file size
+        if (file.size > maxSize) {
+          this.classList.add('is-invalid');
+          preview.innerHTML = `
+            <div class="text-danger">
+              <i class="bi bi-exclamation-triangle fs-1"></i>
+              <p class="mb-0">File too large. Maximum size is 5MB.</p>
+            </div>
+          `;
+          return;
+        }
+        
+        // Show preview
+        this.classList.add('is-valid');
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.innerHTML = `
+            <img src="${e.target.result}" class="image-preview" alt="Preview">
+            <div class="mt-2">
+              <small class="text-success">
+                <i class="bi bi-check-circle"></i> Valid image
+                (${(file.size / 1024).toFixed(2)} KB)
+              </small>
+            </div>
+          `;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        preview.innerHTML = '<i class="bi bi-image fs-1 text-muted"></i><p class="text-muted mb-0">Image preview will appear here</p>';
+      }
+    });
+
+    // Reset form when modal is hidden
+    document.getElementById('addImageModal').addEventListener('hidden.bs.modal', function () {
+      const form = document.getElementById('addImageForm');
+      form.reset();
+      form.classList.remove('was-validated');
+      document.getElementById('imagePreview').innerHTML = '<i class="bi bi-image fs-1 text-muted"></i><p class="text-muted mb-0">Image preview will appear here</p>';
+    });
+
+    // Real-time validation for title
+    document.getElementById('imageTitle')?.addEventListener('input', function(e) {
+      const value = e.target.value;
+      if (value.length < 3) {
+        e.target.classList.add('is-invalid');
+        e.target.classList.remove('is-valid');
+      } else if (value.length > 255) {
+        e.target.classList.add('is-invalid');
+        e.target.classList.remove('is-valid');
+      } else {
+        e.target.classList.remove('is-invalid');
+        e.target.classList.add('is-valid');
+      }
+    });
+
+    // Real-time validation for description
+    document.getElementById('imageDescription')?.addEventListener('input', function(e) {
+      const value = e.target.value;
+      if (value.length > 1000) {
+        e.target.classList.add('is-invalid');
+        e.target.classList.remove('is-valid');
+      } else if (value.length > 0) {
+        e.target.classList.remove('is-invalid');
+        e.target.classList.add('is-valid');
+      } else {
+        e.target.classList.remove('is-invalid', 'is-valid');
+      }
+    });
+
+    // Load images on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      loadGalleryImages();
+    });
+  </script>
+</body>
+</html>

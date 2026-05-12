@@ -1,0 +1,7 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#F59E0B"/>
+  <text x="50%" y="40%" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="white" text-anchor="middle">Science Exhibition</text>
+  <text x="50%" y="60%" font-family="Arial, sans-serif" font-size="16" fill="white" text-anchor="middle">Innovation Fair 2025</text>
+  <polygon points="80,80 100,120 60,120" fill="white" opacity="0.3"/>
+  <polygon points="320,180 340,220 300,220" fill="white" opacity="0.2"/>
+</svg>

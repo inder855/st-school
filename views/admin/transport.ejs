@@ -1,0 +1,926 @@
+<%- include('../partials/header', { currentPage: typeof currentPage !== 'undefined' ? currentPage : 'transport' }) %>
+<%- include('../partials/sidebar', { currentPage: typeof currentPage !== 'undefined' ? currentPage : 'transport' }) %>
+
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 px-4 main-content">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">
+                            <i class="bi bi-bus-front-fill text-primary me-2"></i>Transport Management
+                        </h1>
+                        <p class="text-muted mb-0">Manage transport staff and school buses</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#addTransportStaffModal">
+                            <i class="bi bi-person-plus me-2"></i>Add Staff
+                        </button>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBusModal">
+                            <i class="bi bi-bus-front me-2"></i>Add Bus
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-person-badge-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= transportStaff ? transportStaff.length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Transport Staff</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-bus-front-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= buses ? buses.length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Total Buses</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-check-circle-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= buses ? buses.filter(b => b.status === 'Active').length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Active Buses</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-wrench-adjustable-circle-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= buses ? buses.filter(b => b.status === 'Maintenance').length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Under Maintenance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <% if (error) { %>
+                    <div class="alert alert-danger border-0 shadow-sm" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <!-- Transport Staff Section -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-bottom-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="bi bi-person-badge me-2 text-primary"></i>Transport Staff
+                            </h5>
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="exportStaffBtn">
+                                    <i class="bi bi-download me-1"></i>Export
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="printStaffBtn">
+                                    <i class="bi bi-printer me-1"></i>Print
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="transportStaffTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="border-0 fw-semibold py-3 px-4">
+                                            <input type="checkbox" class="form-check-input" id="selectAllStaff">
+                                        </th>
+                                        <th class="border-0 fw-semibold py-3">Staff ID</th>
+                                        <th class="border-0 fw-semibold py-3">Name</th>
+                                        <th class="border-0 fw-semibold py-3">Designation</th>
+                                        <th class="border-0 fw-semibold py-3">Phone</th>
+                                        <th class="border-0 fw-semibold py-3">License</th>
+                                        <th class="border-0 fw-semibold py-3">Assigned Bus</th>
+                                        <th class="border-0 fw-semibold py-3">Status</th>
+                                        <th class="border-0 fw-semibold py-3 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (transportStaff && transportStaff.length > 0) { %>
+                                        <% transportStaff.forEach(member => { %>
+                                            <tr class="align-middle">
+                                                <td class="px-4">
+                                                    <input type="checkbox" class="form-check-input staff-checkbox" value="<%= member.id %>">
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="avatar me-3" style="width: 35px; height: 35px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                            <span class="text-white fw-bold text-xs"><%= member.name ? member.name.charAt(0).toUpperCase() : 'T' %></span>
+                                                        </div>
+                                                        <span class="fw-medium"><%= member.staff_id %></span>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div>
+                                                        <div class="fw-medium"><%= member.name %></div>
+                                                        <small class="text-muted"><%= member.email || 'No email' %></small>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-info-subtle text-info"><%= member.designation %></span>
+                                                </td>
+                                                <td>
+                                                    <% if (member.phone) { %>
+                                                        <a href="tel:<%= member.phone %>" class="text-decoration-none">
+                                                            <%= member.phone %>
+                                                        </a>
+                                                    <% } else { %>
+                                                        N/A
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <% if (member.license_number) { %>
+                                                        <small class="text-truncate d-inline-block" style="max-width: 120px;" title="<%= member.license_number %>">
+                                                            <%= member.license_number %>
+                                                        </small>
+                                                    <% } else { %>
+                                                        N/A
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <% if (member.assigned_bus) { %>
+                                                        <span class="badge bg-primary-subtle text-primary">Bus #<%= member.assigned_bus %></span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-warning-subtle text-warning">Unassigned</span>
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <span class="badge <%= member.status === 'Active' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' %>">
+                                                        <i class="bi bi-circle-fill me-1 small"></i><%= member.status %>
+                                                    </span>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary" title="View Details" data-staff-id="<%= member.id %>">
+                                                            <i class="bi bi-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-warning" title="Edit" data-staff-id="<%= member.id %>">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger" title="Delete" data-staff-id="<%= member.id %>">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        <% }); %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="9" class="text-center py-5">
+                                                <div class="empty-state">
+                                                    <div class="avatar mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                        <i class="bi bi-person-badge text-muted fs-1"></i>
+                                                    </div>
+                                                    <h5 class="text-muted">No Transport Staff Found</h5>
+                                                    <p class="text-muted mb-4">Get started by adding your first transport staff member to the system.</p>
+                                                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addTransportStaffModal">
+                                                        <i class="bi bi-person-plus me-2"></i>Add Transport Staff
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <% if (transportStaff && transportStaff.length > 0) { %>
+                        <div class="card-footer bg-white border-top-0">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <small class="text-muted">Showing <%= transportStaff.length %> of <%= transportStaff.length %> staff members</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <nav aria-label="Staff pagination">
+                                        <ul class="pagination pagination-sm justify-content-end mb-0">
+                                            <li class="page-item disabled">
+                                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                            </li>
+                                            <li class="page-item active">
+                                                <a class="page-link" href="#">1</a>
+                                            </li>
+                                            <li class="page-item disabled">
+                                                <a class="page-link" href="#">Next</a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+
+                <!-- Buses Section -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="bi bi-bus-front me-2 text-primary"></i>School Buses
+                            </h5>
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="exportBusesBtn">
+                                    <i class="bi bi-download me-1"></i>Export
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="printBusesBtn">
+                                    <i class="bi bi-printer me-1"></i>Print
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="busesTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="border-0 fw-semibold py-3 px-4">
+                                            <input type="checkbox" class="form-check-input" id="selectAllBuses">
+                                        </th>
+                                        <th class="border-0 fw-semibold py-3">Bus Number</th>
+                                        <th class="border-0 fw-semibold py-3">Model</th>
+                                        <th class="border-0 fw-semibold py-3">Capacity</th>
+                                        <th class="border-0 fw-semibold py-3">Route</th>
+                                        <th class="border-0 fw-semibold py-3">Driver</th>
+                                        <th class="border-0 fw-semibold py-3">Conductor</th>
+                                        <th class="border-0 fw-semibold py-3">Status</th>
+                                        <th class="border-0 fw-semibold py-3 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (buses && buses.length > 0) { %>
+                                        <% buses.forEach(bus => { %>
+                                            <tr class="align-middle">
+                                                <td class="px-4">
+                                                    <input type="checkbox" class="form-check-input bus-checkbox" value="<%= bus.id %>">
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="avatar me-3" style="width: 35px; height: 35px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                            <i class="bi bi-bus-front-fill text-white fs-6"></i>
+                                                        </div>
+                                                        <span class="fw-medium"><%= bus.bus_number %></span>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="fw-medium"><%= bus.bus_model || 'N/A' %></div>
+                                                    <small class="text-muted">Capacity: <%= bus.capacity %></small>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-secondary-subtle text-secondary"><%= bus.capacity %> seats</span>
+                                                </td>
+                                                <td>
+                                                    <% if (bus.route) { %>
+                                                        <small class="text-truncate d-inline-block" style="max-width: 150px;" title="<%= bus.route %>">
+                                                            <%= bus.route.length > 25 ? bus.route.substring(0, 25) + '...' : bus.route %>
+                                                        </small>
+                                                    <% } else { %>
+                                                        N/A
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <% if (bus.driver_id) { %>
+                                                        <span class="badge bg-success-subtle text-success">Assigned</span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-warning-subtle text-warning">Not Assigned</span>
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <% if (bus.conductor_id) { %>
+                                                        <span class="badge bg-success-subtle text-success">Assigned</span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-warning-subtle text-warning">Not Assigned</span>
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <span class="badge <%= bus.status === 'Active' ? 'bg-success-subtle text-success' : bus.status === 'Maintenance' ? 'bg-warning-subtle text-warning' : 'bg-secondary-subtle text-secondary' %>">
+                                                        <i class="bi bi-circle-fill me-1 small"></i><%= bus.status %>
+                                                    </span>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary" title="View Details" data-bus-id="<%= bus.id %>">
+                                                            <i class="bi bi-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-warning" title="Edit" data-bus-id="<%= bus.id %>">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger" title="Delete" data-bus-id="<%= bus.id %>">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        <% }); %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="9" class="text-center py-5">
+                                                <div class="empty-state">
+                                                    <div class="avatar mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                        <i class="bi bi-bus-front text-muted fs-1"></i>
+                                                    </div>
+                                                    <h5 class="text-muted">No Buses Found</h5>
+                                                    <p class="text-muted mb-4">Get started by adding your first school bus to the system.</p>
+                                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBusModal">
+                                                        <i class="bi bi-bus-front me-2"></i>Add Bus
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <% if (buses && buses.length > 0) { %>
+                        <div class="card-footer bg-white border-top-0">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <small class="text-muted">Showing <%= buses.length %> of <%= buses.length %> buses</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <nav aria-label="Buses pagination">
+                                        <ul class="pagination pagination-sm justify-content-end mb-0">
+                                            <li class="page-item disabled">
+                                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                            </li>
+                                            <li class="page-item active">
+                                                <a class="page-link" href="#">1</a>
+                                            </li>
+                                            <li class="page-item disabled">
+                                                <a class="page-link" href="#">Next</a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Transport Staff Modal -->
+    <div class="modal fade" id="addTransportStaffModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-person-plus me-2"></i>Add Transport Staff
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form action="/admin/transport/staff/add" method="POST" class="needs-validation" novalidate>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="staff_id" class="form-label">Staff ID *</label>
+                                    <input type="text" class="form-control" id="staff_id" name="staff_id"
+                                           placeholder="e.g., TSP2024001" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid staff ID.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" name="name"
+                                           placeholder="Enter full name" required minlength="2">
+                                    <div class="invalid-feedback">
+                                        Full name must be at least 2 characters long.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" name="email"
+                                           placeholder="staff@example.com">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid email address.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone *</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone"
+                                           placeholder="+91-XXXXXXXXXX" required pattern="[0-9+\-\s]{10,15}">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid phone number.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="date_of_birth" class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="date_of_birth" name="date_of_birth">
+                                    <div class="invalid-feedback">
+                                        Please select a valid date of birth.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="gender" class="form-label">Gender *</label>
+                                    <select class="form-select" id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a gender.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="designation" class="form-label">Designation *</label>
+                                    <select class="form-select" id="designation" name="designation" required>
+                                        <option value="">Select Designation</option>
+                                        <option value="Driver">Driver</option>
+                                        <option value="Conductor">Conductor</option>
+                                        <option value="Supervisor">Supervisor</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a designation.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="license_number" class="form-label">License Number</label>
+                                    <input type="text" class="form-control" id="license_number" name="license_number"
+                                           placeholder="DL-XXXX-XXXX-XXXX">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="license_expiry" class="form-label">License Expiry</label>
+                                    <input type="date" class="form-control" id="license_expiry" name="license_expiry">
+                                    <div class="invalid-feedback">
+                                        Please select a valid license expiry date.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="salary" class="form-label">Salary (₹)</label>
+                                    <input type="number" class="form-control" id="salary" name="salary"
+                                           placeholder="25000" min="0">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid salary amount.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="2"
+                                      placeholder="Enter complete address"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Save Transport Staff</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Bus Modal -->
+    <div class="modal fade" id="addBusModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-bus-front me-2"></i>Add School Bus
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form action="/admin/transport/bus/add" method="POST" class="needs-validation" novalidate>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="bus_number" class="form-label">Bus Number *</label>
+                                    <input type="text" class="form-control" id="bus_number" name="bus_number"
+                                           placeholder="e.g., BUS001" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid bus number.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="bus_model" class="form-label">Bus Model</label>
+                                    <input type="text" class="form-control" id="bus_model" name="bus_model"
+                                           placeholder="e.g., Tata Starbus, Volvo B7R">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="capacity" class="form-label">Capacity *</label>
+                                    <input type="number" class="form-control" id="capacity" name="capacity"
+                                           placeholder="50" min="1" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid capacity (minimum 1).
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="registration_number" class="form-label">Registration Number</label>
+                                    <input type="text" class="form-control" id="registration_number" name="registration_number"
+                                           placeholder="e.g., MH-12-AB-1234">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="route" class="form-label">Route</label>
+                                    <textarea class="form-control" id="route" name="route" rows="3"
+                                              placeholder="e.g., School -> Sector 15 -> Sector 18 -> School"></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="insurance_expiry" class="form-label">Insurance Expiry</label>
+                                    <input type="date" class="form-control" id="insurance_expiry" name="insurance_expiry">
+                                    <div class="invalid-feedback">
+                                        Please select a valid insurance expiry date.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Bus</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function() {
+            'use strict';
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+
+        // Auto-generate staff ID
+        document.getElementById('name').addEventListener('input', function() {
+            const name = this.value.trim();
+            if (name && !document.getElementById('staff_id').value) {
+                const initials = name.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
+                const timestamp = Date.now().toString().slice(-4);
+                document.getElementById('staff_id').value = `TSP${timestamp}${initials}`;
+            }
+        });
+
+        // Transport Staff Table Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const staffTable = document.getElementById('transportStaffTable');
+            const staffRows = staffTable ? staffTable.getElementsByTagName('tbody')[0].getElementsByTagName('tr') : [];
+            const selectAllStaffCheckbox = document.getElementById('selectAllStaff');
+            const exportStaffBtn = document.getElementById('exportStaffBtn');
+            const printStaffBtn = document.getElementById('printStaffBtn');
+
+            // Transport Staff Action Buttons
+            document.addEventListener('click', function(e) {
+                const button = e.target.closest('button');
+                if (!button) return;
+
+                const staffId = button.getAttribute('data-staff-id');
+
+                if (button.title === 'View Details' && staffId) {
+                    window.location.href = `/admin/transport/staff/${staffId}`;
+                } else if (button.title === 'Edit' && staffId) {
+                    window.location.href = `/admin/transport/staff/${staffId}/edit`;
+                } else if (button.title === 'Delete' && staffId) {
+                    if (confirm('Are you sure you want to delete this transport staff member? This action cannot be undone.')) {
+                        const form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = `/admin/transport/staff/${staffId}/delete`;
+                        document.body.appendChild(form);
+                        form.submit();
+                    }
+                }
+            });
+
+            // Staff Select All functionality
+            if (selectAllStaffCheckbox) {
+                selectAllStaffCheckbox.addEventListener('change', function() {
+                    const checkboxes = document.querySelectorAll('.staff-checkbox');
+                    checkboxes.forEach(checkbox => {
+                        if (checkbox.closest('tr').style.display !== 'none') {
+                            checkbox.checked = this.checked;
+                        }
+                    });
+                });
+            }
+
+            // Staff Export functionality
+            if (exportStaffBtn) {
+                exportStaffBtn.addEventListener('click', function() {
+                    const visibleRows = Array.from(staffRows).filter(row =>
+                        row.style.display !== 'none' && row.cells.length >= 9
+                    );
+
+                    if (visibleRows.length === 0) {
+                        alert('No data to export');
+                        return;
+                    }
+
+                    let csv = 'Staff ID,Name,Designation,Phone,License,Assigned Bus,Status\n';
+
+                    visibleRows.forEach(row => {
+                        const cells = row.cells;
+                        const data = [
+                            cells[1].textContent.trim(),
+                            cells[2].textContent.trim(),
+                            cells[3].textContent.trim(),
+                            cells[4].textContent.trim(),
+                            cells[5].textContent.trim(),
+                            cells[6].textContent.trim(),
+                            cells[7].textContent.trim()
+                        ];
+                        csv += data.map(field => `"${field}"`).join(',') + '\n';
+                    });
+
+                    const blob = new Blob([csv], { type: 'text/csv' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'transport_staff_' + new Date().toISOString().split('T')[0] + '.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                });
+            }
+
+            // Staff Print functionality
+            if (printStaffBtn) {
+                printStaffBtn.addEventListener('click', function() {
+                    const printWindow = window.open('', '_blank');
+                    const visibleRows = Array.from(staffRows).filter(row =>
+                        row.style.display !== 'none' && row.cells.length >= 9
+                    );
+
+                    if (visibleRows.length === 0) {
+                        alert('No data to print');
+                        return;
+                    }
+
+                    let html = `
+                        <html>
+                        <head>
+                            <title>Transport Staff Report</title>
+                            <style>
+                                body { font-family: Arial, sans-serif; margin: 20px; }
+                                h1 { color: #0d6efd; text-align: center; }
+                                table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                                th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                                th { background-color: #f8f9fa; font-weight: bold; }
+                                .text-center { text-align: center; }
+                                .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+                                .bg-info-subtle { background-color: #cff4fc; color: #055160; }
+                                .bg-success-subtle { background-color: #d1e7dd; color: #0f5132; }
+                                .bg-secondary-subtle { background-color: #e2e3e5; color: #41464b; }
+                                .bg-primary-subtle { background-color: #cfe2ff; color: #084298; }
+                                .bg-warning-subtle { background-color: #fff3cd; color: #664d03; }
+                                @media print { body { margin: 0; } }
+                            </style>
+                        </head>
+                        <body>
+                            <h1>Transport Staff Report</h1>
+                            <p><strong>Generated on:</strong> ${new Date().toLocaleDateString()}</p>
+                            <p><strong>Total Staff:</strong> ${visibleRows.length}</p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Staff ID</th>
+                                        <th>Name</th>
+                                        <th>Designation</th>
+                                        <th>Phone</th>
+                                        <th>License</th>
+                                        <th>Assigned Bus</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+
+                    visibleRows.forEach(row => {
+                        const cells = row.cells;
+                        html += `
+                            <tr>
+                                <td>${cells[1].innerHTML}</td>
+                                <td>${cells[2].innerHTML}</td>
+                                <td>${cells[3].innerHTML}</td>
+                                <td>${cells[4].innerHTML}</td>
+                                <td>${cells[5].innerHTML}</td>
+                                <td>${cells[6].innerHTML}</td>
+                                <td>${cells[7].innerHTML}</td>
+                            </tr>
+                        `;
+                    });
+
+                    html += `
+                            </tbody>
+                        </table>
+                    </body>
+                    </html>
+                    `;
+
+                    printWindow.document.write(html);
+                    printWindow.document.close();
+                    printWindow.print();
+                });
+            }
+
+            // Buses Table Functionality
+            const busesTable = document.getElementById('busesTable');
+            const busesRows = busesTable ? busesTable.getElementsByTagName('tbody')[0].getElementsByTagName('tr') : [];
+            const selectAllBusesCheckbox = document.getElementById('selectAllBuses');
+            const exportBusesBtn = document.getElementById('exportBusesBtn');
+            const printBusesBtn = document.getElementById('printBusesBtn');
+
+            // Buses Action Buttons
+            document.addEventListener('click', function(e) {
+                const button = e.target.closest('button');
+                if (!button) return;
+
+                const busId = button.getAttribute('data-bus-id');
+
+                if (button.title === 'View Details' && busId) {
+                    window.location.href = `/admin/transport/buses/${busId}`;
+                } else if (button.title === 'Edit' && busId) {
+                    window.location.href = `/admin/transport/buses/${busId}/edit`;
+                } else if (button.title === 'Delete' && busId) {
+                    if (confirm('Are you sure you want to delete this bus? This action cannot be undone.')) {
+                        const form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = `/admin/transport/buses/${busId}/delete`;
+                        document.body.appendChild(form);
+                        form.submit();
+                    }
+                }
+            });
+
+            // Buses Select All functionality
+            if (selectAllBusesCheckbox) {
+                selectAllBusesCheckbox.addEventListener('change', function() {
+                    const checkboxes = document.querySelectorAll('.bus-checkbox');
+                    checkboxes.forEach(checkbox => {
+                        if (checkbox.closest('tr').style.display !== 'none') {
+                            checkbox.checked = this.checked;
+                        }
+                    });
+                });
+            }
+
+            // Buses Export functionality
+            if (exportBusesBtn) {
+                exportBusesBtn.addEventListener('click', function() {
+                    const visibleRows = Array.from(busesRows).filter(row =>
+                        row.style.display !== 'none' && row.cells.length >= 9
+                    );
+
+                    if (visibleRows.length === 0) {
+                        alert('No data to export');
+                        return;
+                    }
+
+                    let csv = 'Bus Number,Model,Capacity,Route,Driver,Conductor,Status\n';
+
+                    visibleRows.forEach(row => {
+                        const cells = row.cells;
+                        const data = [
+                            cells[1].textContent.trim(),
+                            cells[2].textContent.trim(),
+                            cells[3].textContent.trim(),
+                            cells[4].textContent.trim(),
+                            cells[5].textContent.trim(),
+                            cells[6].textContent.trim(),
+                            cells[7].textContent.trim()
+                        ];
+                        csv += data.map(field => `"${field}"`).join(',') + '\n';
+                    });
+
+                    const blob = new Blob([csv], { type: 'text/csv' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'school_buses_' + new Date().toISOString().split('T')[0] + '.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                });
+            }
+
+            // Buses Print functionality
+            if (printBusesBtn) {
+                printBusesBtn.addEventListener('click', function() {
+                    const printWindow = window.open('', '_blank');
+                    const visibleRows = Array.from(busesRows).filter(row =>
+                        row.style.display !== 'none' && row.cells.length >= 9
+                    );
+
+                    if (visibleRows.length === 0) {
+                        alert('No data to print');
+                        return;
+                    }
+
+                    let html = `
+                        <html>
+                        <head>
+                            <title>School Buses Report</title>
+                            <style>
+                                body { font-family: Arial, sans-serif; margin: 20px; }
+                                h1 { color: #0d6efd; text-align: center; }
+                                table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                                th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                                th { background-color: #f8f9fa; font-weight: bold; }
+                                .text-center { text-align: center; }
+                                .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+                                .bg-info-subtle { background-color: #cff4fc; color: #055160; }
+                                .bg-success-subtle { background-color: #d1e7dd; color: #0f5132; }
+                                .bg-secondary-subtle { background-color: #e2e3e5; color: #41464b; }
+                                .bg-primary-subtle { background-color: #cfe2ff; color: #084298; }
+                                .bg-warning-subtle { background-color: #fff3cd; color: #664d03; }
+                                @media print { body { margin: 0; } }
+                            </style>
+                        </head>
+                        <body>
+                            <h1>School Buses Report</h1>
+                            <p><strong>Generated on:</strong> ${new Date().toLocaleDateString()}</p>
+                            <p><strong>Total Buses:</strong> ${visibleRows.length}</p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Bus Number</th>
+                                        <th>Model</th>
+                                        <th>Capacity</th>
+                                        <th>Route</th>
+                                        <th>Driver</th>
+                                        <th>Conductor</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+
+                    visibleRows.forEach(row => {
+                        const cells = row.cells;
+                        html += `
+                            <tr>
+                                <td>${cells[1].innerHTML}</td>
+                                <td>${cells[2].innerHTML}</td>
+                                <td>${cells[3].innerHTML}</td>
+                                <td>${cells[4].innerHTML}</td>
+                                <td>${cells[5].innerHTML}</td>
+                                <td>${cells[6].innerHTML}</td>
+                                <td>${cells[7].innerHTML}</td>
+                            </tr>
+                        `;
+                    });
+
+                    html += `
+                            </tbody>
+                        </table>
+                    </body>
+                    </html>
+                    `;
+
+                    printWindow.document.write(html);
+                    printWindow.document.close();
+                    printWindow.print();
+                });
+            }
+        });
+    </script>
+<%- include('../partials/footer') %>

@@ -1,0 +1,222 @@
+<%- include('partials/header', { currentPage: typeof currentPage !=='undefined' ? currentPage : 'dashboard' }) %>
+  <%- include('partials/sidebar', { currentPage: typeof currentPage !=='undefined' ? currentPage : 'dashboard' }) %>
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 px-4 main-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">
+          <i class="bi bi-speedometer2 me-2"></i>Admin Dashboard
+        </h1>
+        <div>
+          <span class="badge bg-success fs-6">
+            <i class="bi bi-circle-fill text-success me-1"></i>System Online
+          </span>
+        </div>
+      </div>
+
+      <!-- Welcome Message -->
+      <% if (message) { %>
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            <div>
+              <%= message %>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <% } %>
+
+          <% if (user) { %>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-person-check-fill me-2"></i>
+                <div>Welcome back, <strong>
+                    <%= user.name %>
+                  </strong>! You are logged in as administrator.
+                </div>
+              </div>
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <% } %>
+
+              <% stats=stats || {}; %>
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                  <div class="col-xl-3 col-lg-6">
+                    <div class="card bg-primary text-white h-100 shadow-sm">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <div>
+                            <h5 class="card-title mb-1">Total Users</h5>
+                            <h2 class="mb-0 fw-bold">
+                              <%= stats.totalUsers || 0 %>
+                            </h2>
+                          </div>
+                          <div class="opacity-75">
+                            <i class="bi bi-people-fill fs-1"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-xl-3 col-lg-6">
+                    <div class="card bg-success text-white h-100 shadow-sm">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <div>
+                            <h5 class="card-title mb-1">Total Students</h5>
+                            <h2 class="mb-0 fw-bold">
+                              <%= stats.totalStudents || 0 %>
+                            </h2>
+                          </div>
+                          <div class="opacity-75">
+                            <i class="bi bi-mortarboard-fill fs-1"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-xl-3 col-lg-6">
+                    <div class="card bg-info text-white h-100 shadow-sm">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <div>
+                            <h5 class="card-title mb-1">Total Staff</h5>
+                            <h2 class="mb-0 fw-bold">
+                              <%= stats.totalStaff || 0 %>
+                            </h2>
+                          </div>
+                          <div class="opacity-75">
+                            <i class="bi bi-briefcase-fill fs-1"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-xl-3 col-lg-6">
+                    <div class="card bg-warning text-white h-100 shadow-sm">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <div>
+                            <h5 class="card-title mb-1">Total Classes</h5>
+                            <h2 class="mb-0 fw-bold">
+                              <%= stats.totalClasses || 0 %>
+                            </h2>
+                          </div>
+                          <div class="opacity-75">
+                            <i class="bi bi-building fs-1"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-3">
+                      <a href="/admin/signup" class="btn btn-primary w-100">
+                        <i class="bi bi-person-plus me-2"></i>Add User
+                      </a>
+                    </div>
+                    <div class="col-md-3">
+                      <a href="/users" class="btn btn-success w-100">
+                        <i class="bi bi-people me-2"></i>View Users
+                      </a>
+                    </div>
+                    <div class="col-md-3">
+                      <button class="btn btn-warning w-100" onclick="alert('Feature coming soon!')">
+                        <i class="bi bi-graph-up me-2"></i>Reports
+                      </button>
+                    </div>
+                    <div class="col-md-3">
+                      <button class="btn btn-info w-100" onclick="alert('Feature coming soon!')">
+                        <i class="bi bi-gear me-2"></i>Settings
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                      <div class="card-header">
+                        <h5 class="mb-0">
+                          <i class="bi bi-activity me-2"></i>Recent Activity
+                        </h5>
+                      </div>
+                      <div class="card-body">
+                        <div class="list-group list-group-flush">
+                          <div class="list-group-item px-0">
+                            <div class="d-flex w-100 justify-content-between">
+                              <h6 class="mb-1">New user registered</h6>
+                              <small class="text-muted">2 min ago</small>
+                            </div>
+                            <p class="mb-1">john.doe@example.com joined the platform</p>
+                          </div>
+                          <div class="list-group-item px-0">
+                            <div class="d-flex w-100 justify-content-between">
+                              <h6 class="mb-1">Course completed</h6>
+                              <small class="text-muted">15 min ago</small>
+                            </div>
+                            <p class="mb-1">Jane Smith completed "JavaScript Basics"</p>
+                          </div>
+                          <div class="list-group-item px-0">
+                            <div class="d-flex w-100 justify-content-between">
+                              <h6 class="mb-1">Payment received</h6>
+                              <small class="text-muted">1 hour ago</small>
+                            </div>
+                            <p class="mb-1">$49.99 payment from mike.johnson@email.com</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                      <div class="card-header">
+                        <h5 class="mb-0">
+                          <i class="bi bi-bell me-2"></i>System Status
+                        </h5>
+                      </div>
+                      <div class="card-body">
+                        <div class="row g-3">
+                          <div class="col-6">
+                            <div class="p-3 bg-success bg-opacity-10 border border-success rounded text-center">
+                              <i class="bi bi-database-check text-success fs-2 mb-2"></i>
+                              <div class="fw-bold text-success">Database</div>
+                              <small class="text-muted">Online</small>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="p-3 bg-success bg-opacity-10 border border-success rounded text-center">
+                              <i class="bi bi-server text-success fs-2 mb-2"></i>
+                              <div class="fw-bold text-success">Server</div>
+                              <small class="text-muted">Running</small>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="p-3 bg-warning bg-opacity-10 border border-warning rounded text-center">
+                              <i class="bi bi-envelope text-warning fs-2 mb-2"></i>
+                              <div class="fw-bold text-warning">Email</div>
+                              <small class="text-muted">Maintenance</small>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="p-3 bg-info bg-opacity-10 border border-info rounded text-center">
+                              <i class="bi bi-cloud text-info fs-2 mb-2"></i>
+                              <div class="fw-bold text-info">Backup</div>
+                              <small class="text-muted">Scheduled</small>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+    </div>
+    <%- include('partials/footer') %>

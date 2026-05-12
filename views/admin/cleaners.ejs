@@ -1,0 +1,643 @@
+<%- include('../partials/header', { currentPage: typeof currentPage !== 'undefined' ? currentPage : 'cleaners' }) %>
+<%- include('../partials/sidebar', { currentPage: typeof currentPage !== 'undefined' ? currentPage : 'cleaners' }) %>
+
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 px-4 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h3 mb-0">
+                        <i class="bi bi-broom me-2"></i>School Cleaners Management
+                    </h1>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCleanerModal">
+                        <i class="bi bi-plus-circle me-2"></i>Add Cleaner
+                    </button>
+                </div>
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">
+                            <i class="bi bi-broom-fill text-primary me-2"></i>School Cleaners Management
+                        </h1>
+                        <p class="text-muted mb-0">Manage cleaning staff and their assignments</p>
+                    </div>
+                    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#addCleanerModal">
+                        <i class="bi bi-plus-circle me-2"></i>Add Cleaner
+                    </button>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-broom-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= cleaners ? cleaners.length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Total Cleaners</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-check-circle-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= cleaners ? cleaners.filter(c => c.status === 'Active').length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Active Cleaners</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-sun-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= cleaners ? cleaners.filter(c => c.shift === 'Morning').length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Morning Shift</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-moon-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= cleaners ? cleaners.filter(c => c.shift === 'Night').length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Night Shift</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <% if (error) { %>
+                    <div class="alert alert-danger border-0 shadow-sm" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <!-- Search and Filter Bar -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    <input type="text" class="form-control border-start-0 ps-0" id="searchInput" placeholder="Search cleaners...">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="shiftFilter">
+                                    <option value="">All Shifts</option>
+                                    <option value="Morning">Morning</option>
+                                    <option value="Afternoon">Afternoon</option>
+                                    <option value="Night">Night</option>
+                                    <option value="Full Day">Full Day</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="genderFilter">
+                                    <option value="">All Genders</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select class="form-select" id="statusFilter">
+                                    <option value="">All Status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cleaners Table -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="bi bi-table me-2 text-primary"></i>All Cleaners
+                            </h5>
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="exportBtn">
+                                    <i class="bi bi-download me-1"></i>Export
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="printBtn">
+                                    <i class="bi bi-printer me-1"></i>Print
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="cleanersTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="border-0 fw-semibold py-3 px-4">
+                                            <input type="checkbox" class="form-check-input" id="selectAll">
+                                        </th>
+                                        <th class="border-0 fw-semibold py-3">Cleaner ID</th>
+                                        <th class="border-0 fw-semibold py-3">Name</th>
+                                        <th class="border-0 fw-semibold py-3">Phone</th>
+                                        <th class="border-0 fw-semibold py-3">Shift</th>
+                                        <th class="border-0 fw-semibold py-3">Salary</th>
+                                        <th class="border-0 fw-semibold py-3">Assigned Areas</th>
+                                        <th class="border-0 fw-semibold py-3">Status</th>
+                                        <th class="border-0 fw-semibold py-3 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (cleaners && cleaners.length > 0) { %>
+                                        <% cleaners.forEach(cleaner => { %>
+                                            <tr class="align-middle">
+                                                <td class="px-4">
+                                                    <input type="checkbox" class="form-check-input cleaner-checkbox" value="<%= cleaner.id %>">
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="avatar me-3" style="width: 35px; height: 35px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                            <span class="text-white fw-bold text-xs"><%= cleaner.name ? cleaner.name.charAt(0).toUpperCase() : 'C' %></span>
+                                                        </div>
+                                                        <span class="fw-medium"><%= cleaner.cleaner_id %></span>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div>
+                                                        <div class="fw-medium"><%= cleaner.name %></div>
+                                                        <small class="text-muted"><%= cleaner.email || 'No email' %></small>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <% if (cleaner.phone) { %>
+                                                        <a href="tel:<%= cleaner.phone %>" class="text-decoration-none">
+                                                            <%= cleaner.phone %>
+                                                        </a>
+                                                    <% } else { %>
+                                                        N/A
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-info-subtle text-info"><%= cleaner.shift %></span>
+                                                </td>
+                                                <td>
+                                                    <span class="fw-medium">₹<%= cleaner.salary ? cleaner.salary.toLocaleString() : 'N/A' %></span>
+                                                </td>
+                                                <td>
+                                                    <% if (cleaner.assigned_areas) { %>
+                                                        <small class="text-truncate d-inline-block" style="max-width: 150px;" title="<%= cleaner.assigned_areas %>">
+                                                            <%= cleaner.assigned_areas.length > 25 ? cleaner.assigned_areas.substring(0, 25) + '...' : cleaner.assigned_areas %>
+                                                        </small>
+                                                    <% } else { %>
+                                                        N/A
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <span class="badge <%= cleaner.status === 'Active' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' %>">
+                                                        <i class="bi bi-circle-fill me-1 small"></i><%= cleaner.status %>
+                                                    </span>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary" title="View Details" data-cleaner-id="<%= cleaner.id %>">
+                                                            <i class="bi bi-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-warning" title="Edit" data-cleaner-id="<%= cleaner.id %>">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger" title="Delete" data-cleaner-id="<%= cleaner.id %>">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        <% }); %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="9" class="text-center py-5">
+                                                <div class="empty-state">
+                                                    <div class="avatar mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                        <i class="bi bi-broom text-muted fs-1"></i>
+                                                    </div>
+                                                    <h5 class="text-muted">No Cleaners Found</h5>
+                                                    <p class="text-muted mb-4">Get started by adding your first cleaner to the system.</p>
+                                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCleanerModal">
+                                                        <i class="bi bi-plus-circle me-2"></i>Add Cleaner
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <% if (cleaners && cleaners.length > 0) { %>
+                        <div class="card-footer bg-white border-top-0">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <small class="text-muted">Showing <%= cleaners.length %> of <%= cleaners.length %> cleaners</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <nav aria-label="Cleaners pagination">
+                                        <ul class="pagination pagination-sm justify-content-end mb-0">
+                                            <li class="page-item disabled">
+                                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                            </li>
+                                            <li class="page-item active">
+                                                <a class="page-link" href="#">1</a>
+                                            </li>
+                                            <li class="page-item disabled">
+                                                <a class="page-link" href="#">Next</a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Cleaner Modal -->
+    <div class="modal fade" id="addCleanerModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-plus-circle me-2"></i>Add Cleaner
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form action="/admin/cleaners/add" method="POST" class="needs-validation" novalidate>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="cleaner_id" class="form-label">Cleaner ID *</label>
+                                    <input type="text" class="form-control" id="cleaner_id" name="cleaner_id"
+                                           placeholder="e.g., CLN2024001" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid cleaner ID.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" name="name"
+                                           placeholder="Enter full name" required minlength="2">
+                                    <div class="invalid-feedback">
+                                        Full name must be at least 2 characters long.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" name="email"
+                                           placeholder="cleaner@example.com">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid email address.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone *</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone"
+                                           placeholder="+91-XXXXXXXXXX" required pattern="[0-9+\-\s]{10,15}">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid phone number.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="date_of_birth" class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="date_of_birth" name="date_of_birth">
+                                    <div class="invalid-feedback">
+                                        Please select a valid date of birth.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="gender" class="form-label">Gender *</label>
+                                    <select class="form-select" id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a gender.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="shift" class="form-label">Shift *</label>
+                                    <select class="form-select" id="shift" name="shift" required>
+                                        <option value="">Select Shift</option>
+                                        <option value="Morning">Morning</option>
+                                        <option value="Afternoon">Afternoon</option>
+                                        <option value="Night">Night</option>
+                                        <option value="Full Day">Full Day</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a shift.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="salary" class="form-label">Salary (₹)</label>
+                                    <input type="number" class="form-control" id="salary" name="salary"
+                                           placeholder="15000" min="0">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid salary amount.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="assigned_areas" class="form-label">Assigned Areas</label>
+                                    <textarea class="form-control" id="assigned_areas" name="assigned_areas" rows="3"
+                                              placeholder="e.g., Classrooms 1-5, Library, Playground"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="2"
+                                      placeholder="Enter complete address"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Cleaner</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function() {
+            'use strict';
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+
+        // Auto-generate cleaner ID
+        document.getElementById('name').addEventListener('input', function() {
+            const name = this.value.trim();
+            if (name && !document.getElementById('cleaner_id').value) {
+                const initials = name.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
+                const timestamp = Date.now().toString().slice(-4);
+                document.getElementById('cleaner_id').value = `CLN${timestamp}${initials}`;
+            }
+        });
+
+        // Search and Filter Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const shiftFilter = document.getElementById('shiftFilter');
+            const genderFilter = document.getElementById('genderFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const table = document.getElementById('cleanersTable');
+            const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const exportBtn = document.getElementById('exportBtn');
+            const printBtn = document.getElementById('printBtn');
+
+            // Filter function
+            function filterTable() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const shiftValue = shiftFilter.value;
+                const genderValue = genderFilter.value;
+                const statusValue = statusFilter.value;
+
+                for (let i = 0; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (row.cells.length < 9) continue; // Skip empty state row
+
+                    const cleanerId = row.cells[1].textContent.toLowerCase();
+                    const name = row.cells[2].textContent.toLowerCase();
+                    const phone = row.cells[3].textContent.toLowerCase();
+                    const shift = row.cells[4].textContent.toLowerCase();
+                    const salary = row.cells[5].textContent.toLowerCase();
+                    const areas = row.cells[6].textContent.toLowerCase();
+                    const status = row.cells[7].textContent.toLowerCase();
+
+                    const matchesSearch = cleanerId.includes(searchTerm) ||
+                                        name.includes(searchTerm) ||
+                                        phone.includes(searchTerm) ||
+                                        areas.includes(searchTerm);
+
+                    const matchesShift = !shiftValue || shift.includes(shiftValue.toLowerCase());
+                    const matchesGender = !genderValue || name.includes(genderValue.toLowerCase());
+                    const matchesStatus = !statusValue || status.includes(statusValue.toLowerCase());
+
+                    if (matchesSearch && matchesShift && matchesGender && matchesStatus) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+                updateSelectAllState();
+            }
+
+            // Event listeners for filters
+            searchInput.addEventListener('input', filterTable);
+            shiftFilter.addEventListener('change', filterTable);
+            genderFilter.addEventListener('change', filterTable);
+            statusFilter.addEventListener('change', filterTable);
+
+            // Select all functionality
+            selectAllCheckbox.addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('.cleaner-checkbox');
+                checkboxes.forEach(checkbox => {
+                    if (checkbox.closest('tr').style.display !== 'none') {
+                        checkbox.checked = this.checked;
+                    }
+                });
+            });
+
+            // Update select all state
+            function updateSelectAllState() {
+                const visibleCheckboxes = Array.from(document.querySelectorAll('.cleaner-checkbox')).filter(cb =>
+                    cb.closest('tr').style.display !== 'none'
+                );
+                const checkedVisibleCheckboxes = visibleCheckboxes.filter(cb => cb.checked);
+
+                selectAllCheckbox.checked = visibleCheckboxes.length > 0 && checkedVisibleCheckboxes.length === visibleCheckboxes.length;
+                selectAllCheckbox.indeterminate = checkedVisibleCheckboxes.length > 0 && checkedVisibleCheckboxes.length < visibleCheckboxes.length;
+            }
+
+            // Individual checkbox change
+            document.addEventListener('change', function(e) {
+                if (e.target.classList.contains('cleaner-checkbox')) {
+                    updateSelectAllState();
+                }
+            });
+
+            // Action buttons
+            document.addEventListener('click', function(e) {
+                const button = e.target.closest('button');
+                if (!button) return;
+
+                const cleanerId = button.getAttribute('data-cleaner-id');
+
+                if (button.title === 'View Details') {
+                    // View cleaner details
+                    window.location.href = `/admin/cleaners/${cleanerId}`;
+                } else if (button.title === 'Edit') {
+                    // Edit cleaner
+                    window.location.href = `/admin/cleaners/${cleanerId}/edit`;
+                } else if (button.title === 'Delete') {
+                    // Delete cleaner with confirmation
+                    if (confirm('Are you sure you want to delete this cleaner? This action cannot be undone.')) {
+                        const form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = `/admin/cleaners/${cleanerId}/delete`;
+                        document.body.appendChild(form);
+                        form.submit();
+                    }
+                }
+            });
+
+            // Export functionality
+            exportBtn.addEventListener('click', function() {
+                const visibleRows = Array.from(rows).filter(row =>
+                    row.style.display !== 'none' && row.cells.length >= 9
+                );
+
+                if (visibleRows.length === 0) {
+                    alert('No data to export');
+                    return;
+                }
+
+                let csv = 'Cleaner ID,Name,Phone,Shift,Salary,Assigned Areas,Status\n';
+
+                visibleRows.forEach(row => {
+                    const cells = row.cells;
+                    const data = [
+                        cells[1].textContent.trim(),
+                        cells[2].textContent.trim(),
+                        cells[3].textContent.trim(),
+                        cells[4].textContent.trim(),
+                        cells[5].textContent.trim(),
+                        cells[6].textContent.trim(),
+                        cells[7].textContent.trim()
+                    ];
+                    csv += data.map(field => `"${field}"`).join(',') + '\n';
+                });
+
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'cleaners_' + new Date().toISOString().split('T')[0] + '.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            });
+
+            // Print functionality
+            printBtn.addEventListener('click', function() {
+                const printWindow = window.open('', '_blank');
+                const visibleRows = Array.from(rows).filter(row =>
+                    row.style.display !== 'none' && row.cells.length >= 9
+                );
+
+                if (visibleRows.length === 0) {
+                    alert('No data to print');
+                    return;
+                }
+
+                let html = `
+                    <html>
+                    <head>
+                        <title>School Cleaners Report</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 20px; }
+                            h1 { color: #0d6efd; text-align: center; }
+                            table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                            th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                            th { background-color: #f8f9fa; font-weight: bold; }
+                            .text-center { text-align: center; }
+                            .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+                            .bg-info-subtle { background-color: #cff4fc; color: #055160; }
+                            .bg-success-subtle { background-color: #d1e7dd; color: #0f5132; }
+                            .bg-secondary-subtle { background-color: #e2e3e5; color: #41464b; }
+                            @media print { body { margin: 0; } }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>School Cleaners Report</h1>
+                        <p><strong>Generated on:</strong> ${new Date().toLocaleDateString()}</p>
+                        <p><strong>Total Cleaners:</strong> ${visibleRows.length}</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cleaner ID</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Shift</th>
+                                    <th>Salary</th>
+                                    <th>Assigned Areas</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                visibleRows.forEach(row => {
+                    const cells = row.cells;
+                    html += `
+                        <tr>
+                            <td>${cells[1].innerHTML}</td>
+                            <td>${cells[2].innerHTML}</td>
+                            <td>${cells[3].innerHTML}</td>
+                            <td>${cells[4].innerHTML}</td>
+                            <td>${cells[5].innerHTML}</td>
+                            <td>${cells[6].innerHTML}</td>
+                            <td>${cells[7].innerHTML}</td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                            </tbody>
+                        </table>
+                    </body>
+                    </html>
+                `;
+
+                printWindow.document.write(html);
+                printWindow.document.close();
+                printWindow.print();
+            });
+
+            // Initialize filters
+            filterTable();
+        });
+    </script>
+<%- include('../partials/footer') %>

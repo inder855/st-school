@@ -1,0 +1,251 @@
+<%- include('../partials/header') %>
+
+<div class="container-fluid">
+  <div class="row">
+    <%- include('../partials/sidebar') %>
+    
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2"><%= post ? 'Edit Blog Post' : 'Add New Blog Post' %></h1>
+        <div class="btn-toolbar mb-2 mb-md-0">
+          <div class="btn-group me-2">
+            <a href="/admin/blog" class="btn btn-secondary">
+              <i class="bi bi-arrow-left me-1"></i>Back to Blog
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <% if (typeof message !== 'undefined' && message) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <i class="bi bi-exclamation-triangle me-2"></i><%= message %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0"><%= post ? 'Edit Post' : 'Create New Post' %></h5>
+        </div>
+        <div class="card-body">
+          <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+            <div class="row">
+              <div class="col-md-8">
+                <!-- Title -->
+                <div class="mb-3">
+                  <label for="title" class="form-label">Post Title *</label>
+                  <input type="text" class="form-control" id="title" name="title" 
+                         value="<%= post ? post.title : '' %>" required minlength="3" maxlength="200">
+                  <div class="invalid-feedback">
+                    Please provide a valid title (at least 3 characters).
+                  </div>
+                  <div class="form-text">The title will be automatically converted to a URL-friendly slug.</div>
+                </div>
+
+                <!-- Content -->
+                <div class="mb-3">
+                  <label for="content" class="form-label">Content *</label>
+                  <textarea class="form-control" id="content" name="content" rows="15" required minlength="10"><%= post ? post.content : '' %></textarea>
+                  <div class="invalid-feedback">
+                    Please provide content (at least 10 characters).
+                  </div>
+                  <div class="form-text">Write your blog post content here. You can use HTML tags for formatting.</div>
+                </div>
+
+                <!-- Excerpt -->
+                <div class="mb-3">
+                  <label for="excerpt" class="form-label">Excerpt</label>
+                  <textarea class="form-control" id="excerpt" name="excerpt" rows="3"><%= post ? post.excerpt : '' %></textarea>
+                  <div class="form-text">A brief summary of your blog post (optional, will be auto-generated if left empty).</div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <!-- Featured Image -->
+                <div class="mb-3">
+                  <label for="featured_image" class="form-label">Featured Image</label>
+                  <input type="file" class="form-control" id="featured_image" name="featured_image" 
+                         accept="image/*">
+                  <div class="invalid-feedback">
+                    Please select a valid image file (JPG, PNG, GIF, max 5MB).
+                  </div>
+                  <div class="form-text">Upload a featured image for your blog post (JPG, PNG, GIF, max 5MB).</div>
+                  
+                  <% if (post && post.featured_image) { %>
+                    <div class="mt-2">
+                      <img src="<%= post.featured_image %>" alt="Current featured image" 
+                           class="img-fluid rounded" style="max-height: 200px;">
+                      <div class="form-text">Current featured image</div>
+                    </div>
+                  <% } %>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                  <label for="category" class="form-label">Category *</label>
+                  <select class="form-select" id="category" name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="education" <%= post && post.category === 'education' ? 'selected' : '' %>>Education</option>
+                    <option value="events" <%= post && post.category === 'events' ? 'selected' : '' %>>Events</option>
+                    <option value="achievements" <%= post && post.category === 'achievements' ? 'selected' : '' %>>Achievements</option>
+                    <option value="announcements" <%= post && post.category === 'announcements' ? 'selected' : '' %>>Announcements</option>
+                  </select>
+                  <div class="invalid-feedback">
+                    Please select a category.
+                  </div>
+                </div>
+
+                <!-- Status -->
+                <div class="mb-3">
+                  <label for="status" class="form-label">Status *</label>
+                  <select class="form-select" id="status" name="status" required>
+                    <option value="">Select status</option>
+                    <option value="draft" <%= post && post.status === 'draft' ? 'selected' : '' %>>Draft</option>
+                    <option value="published" <%= post && post.status === 'published' ? 'selected' : '' %>>Published</option>
+                    <option value="archived" <%= post && post.status === 'archived' ? 'selected' : '' %>>Archived</option>
+                  </select>
+                  <div class="invalid-feedback">
+                    Please select a status.
+                  </div>
+                </div>
+
+                <!-- Author Name -->
+                <div class="mb-3">
+                  <label for="author_name" class="form-label">Author Name</label>
+                  <input type="text" class="form-control" id="author_name" name="author_name" 
+                         value="<%= post ? post.author_name : '' %>">
+                  <div class="form-text">Optional - Leave empty to use "Admin"</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="author_email" class="form-label">Author Email</label>
+                  <input type="email" class="form-control" id="author_email" name="author_email" 
+                         value="<%= post ? post.author_email : '' %>">
+                  <div class="invalid-feedback">
+                    Please provide a valid email address.
+                  </div>
+                  <div class="form-text">Optional - Author's email address</div>
+                </div>
+
+                <!-- SEO Meta -->
+                <div class="mb-3">
+                  <h6>SEO Settings</h6>
+                  <hr>
+                  
+                  <div class="mb-2">
+                    <label for="meta_title" class="form-label">Meta Title</label>
+                    <input type="text" class="form-control" id="meta_title" name="meta_title" 
+                           value="<%= post ? post.meta_title : '' %>">
+                    <div class="form-text">SEO title (optional, defaults to post title).</div>
+                  </div>
+
+                  <div class="mb-2">
+                    <label for="meta_description" class="form-label">Meta Description</label>
+                    <textarea class="form-control" id="meta_description" name="meta_description" rows="3"><%= post ? post.meta_description : '' %></textarea>
+                    <div class="form-text">SEO description (optional, used for search engines).</div>
+                  </div>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i><%= post ? 'Update Post' : 'Create Post' %>
+                  </button>
+                  <a href="/admin/blog" class="btn btn-secondary">
+                    <i class="bi bi-x-circle me-1"></i>Cancel
+                  </a>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+
+<script>
+// Auto-generate slug from title
+document.getElementById('title').addEventListener('input', function() {
+  const title = this.value;
+  const slug = title.toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .trim('-');
+  
+  // You can display the slug if needed
+  console.log('Generated slug:', slug);
+});
+
+// Auto-generate excerpt from content
+document.getElementById('content').addEventListener('input', function() {
+  const content = this.value;
+  const excerptField = document.getElementById('excerpt');
+  
+  if (!excerptField.value && content.length > 0) {
+    // Generate excerpt from first 150 characters
+    const excerpt = content.substring(0, 150).replace(/<[^>]*>/g, '');
+    if (content.length > 150) {
+      excerptField.value = excerpt + '...';
+    } else {
+      excerptField.value = excerpt;
+    }
+  }
+});
+
+// Bootstrap form validation
+(function () {
+  'use strict';
+  
+  // Fetch all the forms we want to apply custom Bootstrap validation styles to
+  var forms = document.querySelectorAll('.needs-validation');
+  
+  // Loop over them and prevent submission
+  Array.prototype.slice.call(forms).forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      
+      form.classList.add('was-validated');
+    }, false);
+  });
+})();
+
+// Custom validation for author email (optional field)
+document.getElementById('author_email').addEventListener('input', function() {
+  if (this.value && !this.validity.valid) {
+    this.classList.add('is-invalid');
+  } else {
+    this.classList.remove('is-invalid');
+  }
+});
+
+// Image file validation
+document.getElementById('featured_image').addEventListener('change', function() {
+  const file = this.files[0];
+  const maxSize = 5 * 1024 * 1024; // 5MB
+  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+  
+  if (file) {
+    // Check file type
+    if (!allowedTypes.includes(file.type)) {
+      this.classList.add('is-invalid');
+      this.setCustomValidity('Please select a valid image file (JPG, PNG, GIF).');
+    } else if (file.size > maxSize) {
+      this.classList.add('is-invalid');
+      this.setCustomValidity('File size must be less than 5MB.');
+    } else {
+      this.classList.remove('is-invalid');
+      this.setCustomValidity('');
+    }
+  } else {
+    this.classList.remove('is-invalid');
+    this.setCustomValidity('');
+  }
+});
+</script>

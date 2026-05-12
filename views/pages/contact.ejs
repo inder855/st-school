@@ -1,0 +1,314 @@
+<%- include('../partials/frontend-header', { currentPage: 'contact' }) %>
+
+  <!-- Contact Hero Section -->
+  <section class="contact-hero bg-primary text-white py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h1 class="display-4 fw-bold mb-4">Contact Us</h1>
+          <p class="lead mb-4">
+            Get in touch with us for any inquiries, admissions, or information. 
+            We're here to help and answer your questions.
+          </p>
+        </div>
+        <div class="col-lg-4">
+          <div class="text-center">
+            <img src="/images/contact-hero.svg" class="img-fluid rounded shadow-lg" alt="Contact Us">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Information -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Address -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-geo-alt text-primary fs-1 mb-3 d-block"></i>
+              <h5 class="card-title">School Address</h5>
+              <p class="text-muted">
+                ST School<br>
+                123 Education Road<br>
+                New Delhi - 110001<br>
+                India
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-telephone text-success fs-1 mb-3 d-block"></i>
+              <h5 class="card-title">Phone Numbers</h5>
+              <p class="text-muted">
+                Office: +91 11 2345 6789<br>
+                Admission: +91 11 2345 6790<br>
+                Emergency: +91 98765 43210
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-envelope text-info fs-1 mb-3 d-block"></i>
+              <h5 class="card-title">Email Addresses</h5>
+              <p class="text-muted">
+                General: info@stschool.com<br>
+                Admission: admission@stschool.com<br>
+                Support: support@stschool.com
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="bg-light py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+              <h4 class="mb-0">
+                <i class="bi bi-chat-dots me-2"></i>Send us a Message
+              </h4>
+            </div>
+            <div class="card-body p-4">
+              <form class="needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="name" class="form-label fw-semibold">Full Name</label>
+                    <input type="text" class="form-control" id="name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="email" class="form-label fw-semibold">Email Address</label>
+                    <input type="email" class="form-control" id="email" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="phone" class="form-label fw-semibold">Phone Number</label>
+                    <input type="tel" class="form-control" id="phone" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="subject" class="form-label fw-semibold">Subject</label>
+                    <select class="form-select" id="subject" required>
+                      <option value="">Select Subject</option>
+                      <option value="admission">Admission Inquiry</option>
+                      <option value="general">General Information</option>
+                      <option value="complaint">Complaint</option>
+                      <option value="suggestion">Suggestion</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="message" class="form-label fw-semibold">Message</label>
+                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="copy">
+                      <label class="form-check-label" for="copy">
+                        Send a copy to my email address
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-12 mt-4">
+                    <div class="d-grid">
+                      <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-send me-2"></i>Send Message
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Find Us</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card shadow-sm border-0">
+            <div class="ratio ratio-16x9">
+              <img src="/images/dummy-map-enhanced.svg" class="img-fluid" alt="School Location Map" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="card-body bg-light">
+              <div class="row align-items-center">
+                <div class="col-md-8">
+                  <h5 class="mb-2">
+                    <i class="bi bi-geo-alt-fill text-primary me-2"></i>
+                    <strong>ST School Location</strong>
+                  </h5>
+                  <p class="text-muted mb-2">
+                    <i class="bi bi-house-door me-1"></i>
+                    123 Education Road, New Delhi - 110001, India
+                  </p>
+                  <p class="text-muted mb-3">
+                    <i class="bi bi-telephone me-1"></i>
+                    <a href="tel:+91123456789" class="text-decoration-none">+91 11 2345 6789</a>
+                  </p>
+                </div>
+                <div class="col-md-4 text-end">
+                  <div class="d-grid gap-2">
+                    <a href="https://maps.google.com/?q=ST+School+New+Delhi" target="_blank" class="btn btn-primary">
+                      <i class="bi bi-map me-1"></i>Google Maps
+                    </a>
+                    <button class="btn btn-success" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=ST+School+New+Delhi')">
+                      <i class="bi bi-signpost-2 me-1"></i>Directions
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Working Hours -->
+  <section class="bg-gradient-primary text-white py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">School Hours</h2>
+        <p class="lead mb-0">Our operating hours for students and parents</p>
+      </div>
+      
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="row g-4">
+            <!-- Monday to Friday Card -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100 border-0 bg-white text-dark shadow-lg">
+                <div class="card-header bg-gradient-success text-white">
+                  <h5 class="mb-0 text-center">
+                    <i class="bi bi-calendar-week me-2"></i>Monday - Friday
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <h6 class="text-primary fw-bold mb-2">
+                      <i class="bi bi-clock me-2"></i>Class Timing
+                    </h6>
+                    <p class="mb-2 fs-5">8:00 AM - 2:30 PM</p>
+                  </div>
+                  <div>
+                    <h6 class="text-success fw-bold mb-2">
+                      <i class="bi bi-building me-2"></i>Office Hours
+                    </h6>
+                    <p class="mb-0 fs-5">9:00 AM - 4:00 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Saturday Card -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100 border-0 bg-white text-dark shadow-lg">
+                <div class="card-header bg-gradient-warning text-white">
+                  <h5 class="mb-0 text-center">
+                    <i class="bi bi-calendar2-week me-2"></i>Saturday
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <h6 class="text-primary fw-bold mb-2">
+                      <i class="bi bi-clock me-2"></i>Class Timing
+                    </h6>
+                    <p class="mb-2 fs-5">8:00 AM - 12:30 PM</p>
+                  </div>
+                  <div>
+                    <h6 class="text-success fw-bold mb-2">
+                      <i class="bi bi-building me-2"></i>Office Hours
+                    </h6>
+                    <p class="mb-0 fs-5">9:00 AM - 2:00 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Sunday Card -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100 border-0 bg-white text-dark shadow-lg">
+                <div class="card-header bg-gradient-danger text-white">
+                  <h5 class="mb-0 text-center">
+                    <i class="bi bi-calendar-x me-2"></i>Sunday
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <div class="text-center py-4">
+                    <div class="mb-3">
+                      <i class="bi bi-x-circle text-danger fs-1"></i>
+                    </div>
+                    <h5 class="text-danger fw-bold mb-2">Holiday</h5>
+                    <p class="text-muted mb-0">School remains closed</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Additional Info -->
+      <div class="text-center mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-8">
+            <div class="alert alert-light border-0 shadow-sm">
+              <h5 class="mb-3">
+                <i class="bi bi-info-circle me-2"></i>Important Information
+              </h5>
+              <ul class="text-start mb-0">
+                <li class="mb-2">Office remains open during school vacations</li>
+                <li class="mb-2">For emergencies, contact: +91 98765 43210</li>
+                <li class="mb-0">Timing may vary during examination periods</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .bg-gradient-success {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    }
+    .bg-gradient-warning {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    }
+    .bg-gradient-danger {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    }
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0..15) !important;
+    }
+    .card-header {
+      border-bottom: none;
+    }
+  </style>
+
+<%- include('../partials/frontend-footer') %>

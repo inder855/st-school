@@ -1,0 +1,394 @@
+<%- include('../partials/frontend-header', { currentPage: 'transport' }) %>
+
+<style>
+  .hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/images/campus-transport.svg') no-repeat;
+    background-size: contain;
+    background-position: right center;
+    opacity: 0.3;
+  }
+  .bus-showcase {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+  .bus-image {
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+  }
+  .transport-feature {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+  }
+  .transport-feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+  .feature-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  .transport-rules {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-left: 4px solid #2196f3;
+  }
+  .transport-contact {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+  }
+  .contact-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+  .contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+  }
+  .contact-icon-small {
+    transition: transform 0.3s ease;
+  }
+  .contact-card:hover .contact-icon-small {
+    transform: scale(1.1);
+  }
+  .route-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+  }
+  .route-card:hover {
+    transform: translateX(5px);
+  }
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+</style>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-white py-5">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <h1 class="display-4 fw-bold mb-3">Transport Services</h1>
+          <p class="lead mb-4">Safe, reliable, and comfortable transportation for our students across the city</p>
+          <div class="hero-stats mb-4">
+            <div class="row g-3">
+              <div class="col-4">
+                <div class="text-center">
+                  <h3 class="fw-bold"><%= busStats.total_buses || 0 %></h3>
+                  <p class="small mb-0">School Buses</p>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="text-center">
+                  <h3 class="fw-bold"><%= staffStats.total_staff || 0 %></h3>
+                  <p class="small mb-0">Staff Members</p>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="text-center">
+                  <h3 class="fw-bold"><%= busStats.total_capacity || 0 %></h3>
+                  <p class="small mb-0">Total Capacity</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="text-center">
+            <img src="/images/campus-transport.svg" class="img-fluid floating" alt="School Bus" style="max-height: 300px;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bus Showcase -->
+  <section class="py-5">
+    <div class="container">
+      <div class="bus-showcase p-5 mb-5">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <img src="/images/campus-transport.svg" class="img-fluid rounded-3" alt="School Bus Fleet">
+          </div>
+          <div class="col-lg-6">
+            <h2 class="fw-bold mb-4">Modern School Bus Fleet</h2>
+            <p class="text-muted mb-4">Our fleet consists of modern, well-maintained buses equipped with the latest safety features to ensure your child's journey is comfortable and secure.</p>
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="d-flex align-items-center">
+                  <div class="feature-icon bg-white text-primary me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                    <i class="bi bi-bus-front"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-0 fw-bold">Total Buses</h6>
+                    <small class="text-muted"><%= busStats.total_buses || 0 %> buses</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="d-flex align-items-center">
+                  <div class="feature-icon bg-success text-white me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                    <i class="bi bi-person"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-0 fw-bold">Total Staff</h6>
+                    <small class="text-muted"><%= staffStats.total_staff || 0 %> members</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="d-flex align-items-center">
+                  <div class="feature-icon bg-warning text-white me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                    <i class="bi bi-people"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-0 fw-bold">Total Capacity</h6>
+                    <small class="text-muted"><%= busStats.total_capacity || 0 %> seats</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="d-flex align-items-center">
+                  <div class="feature-icon bg-info text-white me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                    <i class="bi bi-check-circle"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-0 fw-bold">Active Buses</h6>
+                    <small class="text-muted"><%= busStats.active_buses || 0 %> running</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transport Information -->
+  <section class="transport-info py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold mb-3">Our Transport Facility</h2>
+        <p class="text-muted">We provide safe, comfortable, and reliable transportation services to ensure our students reach school and return home safely.</p>
+      </div>
+
+          <!-- Transport Features -->
+          <div class="row g-4 mb-5">
+            <div class="col-md-6">
+              <div class="transport-feature">
+                <div class="feature-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-shield-check fs-4"></i>
+                </div>
+                <h5 class="fw-bold">Safety First</h5>
+                <p class="text-muted">All buses are equipped with safety features and driven by experienced, licensed drivers.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="transport-feature">
+                <div class="feature-icon bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-geo-alt fs-4"></i>
+                </div>
+                <h5 class="fw-bold">Wide Coverage</h5>
+                <p class="text-muted">Our buses cover all major areas and routes across the city and surrounding regions.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="transport-feature">
+                <div class="feature-icon bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-clock fs-4"></i>
+                </div>
+                <h5 class="fw-bold">Punctual Service</h5>
+                <p class="text-muted">Timely pickup and drop-off services to ensure students reach school on time.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="transport-feature">
+                <div class="feature-icon bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-headset fs-4"></i>
+                </div>
+                <h5 class="fw-bold">GPS Tracking</h5>
+                <p class="text-muted">Real-time GPS tracking system for parents to monitor bus location and timing.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Buses -->
+          <div class="mb-5">
+            <h4 class="fw-bold mb-4">Active School Buses</h4>
+            <% if (buses && buses.length > 0) { %>
+              <div class="row">
+                <% buses.forEach((bus, index) => { %>
+                  <div class="col-md-6">
+                    <div class="route-card">
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="mb-0 fw-bold">Bus #<%= bus.bus_number %></h6>
+                        <span class="badge <%= bus.status === 'Active' ? 'bg-success' : 'bg-warning' %>"><%= bus.status %></span>
+                      </div>
+                      <p class="text-muted small mb-2"><%= bus.route || 'Route information not available' %></p>
+                      <div class="row g-2 mb-2">
+                        <div class="col-6">
+                          <small class="text-muted"><i class="bi bi-person me-1"></i>Driver: <%= bus.driver_name || 'Not Assigned' %></small>
+                        </div>
+                        <div class="col-6">
+                          <small class="text-muted"><i class="bi bi-person-badge me-1"></i>Conductor: <%= bus.conductor_name || 'Not Assigned' %></small>
+                        </div>
+                      </div>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted"><i class="bi bi-people me-1"></i>Capacity: <%= bus.capacity %> seats</small>
+                        <small class="text-muted"><i class="bi bi-currency-rupee me-1"></i><%= 600 + (index * 100) %>/month</small>
+                      </div>
+                    </div>
+                  </div>
+                <% }); %>
+              </div>
+            <% } else { %>
+              <div class="text-center py-4">
+                <div class="text-muted">
+                  <i class="bi bi-bus-front fs-1 mb-3"></i>
+                  <p>No buses available at the moment.</p>
+                </div>
+              </div>
+            <% } %>
+          </div>
+
+          <!-- Transport Rules -->
+          <div class="transport-rules rounded p-4 mb-5">
+            <h4 class="fw-bold mb-4">Transport Rules & Guidelines</h4>
+            <ul class="list-unstyled">
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Students must reach the bus stop 5 minutes before scheduled time</li>
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Valid ID card must be carried while traveling</li>
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>No eating or drinking allowed in the bus</li>
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Students must maintain discipline and follow driver's instructions</li>
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Parents should contact transport office for any route changes</li>
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Transport fees must be paid on time as per school policy</li>
+            </ul>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="transport-contact-section">
+            <div class="transport-contact text-white rounded-4 p-5 position-relative overflow-hidden">
+              <!-- Background Pattern -->
+              <div class="position-absolute top-0 end-0 opacity-1" style="font-size: 200px; transform: rotate(15deg);">
+                <i class="bi bi-bus-front"></i>
+              </div>
+              
+              <div class="position-relative">
+                <div class="text-center mb-5">
+                  <div class="contact-icon bg-white text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                    <i class="bi bi-headset fs-1"></i>
+                  </div>
+                  <h4 class="fw-bold mb-2">Transport Department Contact</h4>
+                  <p class="opacity-75 mb-0">Get in touch with our transport team for any queries</p>
+                </div>
+                
+                <div class="row g-4">
+                  <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                      <div class="contact-icon-small bg-white bg-opacity-20 text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <i class="bi bi-telephone-fill fs-4"></i>
+                      </div>
+                      <h6 class="fw-bold mb-2">Phone</h6>
+                      <p class="mb-0 opacity-90">+91-98765-43210</p>
+                      <small class="opacity-75">24/7 Emergency</small>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                      <div class="contact-icon-small bg-white bg-opacity-20 text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <i class="bi bi-envelope-fill fs-4"></i>
+                      </div>
+                      <h6 class="fw-bold mb-2">Email</h6>
+                      <p class="mb-0 opacity-90">transport@stschool.edu</p>
+                      <small class="opacity-75">Quick Response</small>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                      <div class="contact-icon-small bg-white bg-opacity-20 text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <i class="bi bi-clock-fill fs-4"></i>
+                      </div>
+                      <h6 class="fw-bold mb-2">Office Hours</h6>
+                      <p class="mb-0 opacity-90">8:00 AM - 4:00 PM</p>
+                      <small class="opacity-75">Mon - Sat</small>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                      <div class="contact-icon-small bg-white bg-opacity-20 text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <i class="bi bi-person-fill fs-4"></i>
+                      </div>
+                      <h6 class="fw-bold mb-2">Transport In-charge</h6>
+                      <p class="mb-0 opacity-90">Mr. R. Sharma</p>
+                      <small class="opacity-75">10+ Years Experience</small>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="text-center mt-5">
+                  <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="tel:+919876543210" class="btn btn-light btn-lg">
+                      <i class="bi bi-telephone-fill me-2"></i>Call Now
+                    </a>
+                    <a href="mailto:transport@stschool.edu" class="btn btn-outline-light btn-lg">
+                      <i class="bi bi-envelope-fill me-2"></i>Send Email
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section bg-light py-5">
+    <div class="container">
+      <div class="text-center">
+        <h3 class="fw-bold mb-3">Need Transport Information?</h3>
+        <p class="text-muted mb-4">Contact our transport department for route details, fees, and enrollment</p>
+        <div class="cta-buttons">
+          <a href="/contact" class="btn btn-primary btn-lg me-3">
+            <i class="bi bi-envelope me-2"></i>Contact Us
+          </a>
+          <a href="/admission" class="btn btn-outline-primary btn-lg">
+            <i class="bi bi-person-plus me-2"></i>New Admission
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<%- include('../partials/frontend-footer') %>

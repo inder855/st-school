@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Test - ST School</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        .gallery-image-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .gallery-image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .image-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-4">
+            <i class="bi bi-images me-2"></i>Gallery Test Page
+        </h1>
+        
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Images</h5>
+                        <h2 id="totalImages">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Campus</h5>
+                        <h2 id="campusImages">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Events</h5>
+                        <h2 id="eventsImages">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Sports</h5>
+                        <h2 id="sportsImages">0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <ul class="nav nav-tabs mb-4" id="galleryTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all" type="button" role="tab">
+                    All Images
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="campus-tab" data-bs-toggle="tab" data-bs-target="#campus" type="button" role="tab">
+                    Campus
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="events-tab" data-bs-toggle="tab" data-bs-target="#events" type="button" role="tab">
+                    Events
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sports-tab" data-bs-toggle="tab" data-bs-target="#sports" type="button" role="tab">
+                    Sports
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="academics-tab" data-bs-toggle="tab" data-bs-target="#academics" type="button" role="tab">
+                    Academics
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="galleryTabContent">
+            <div class="tab-pane fade show active" id="all" role="tabpanel">
+                <div class="row g-3" id="allImagesGrid">
+                    <!-- Images will be loaded here -->
+                </div>
+            </div>
+            <div class="tab-pane fade" id="campus" role="tabpanel">
+                <div class="row g-3" id="campusImagesGrid">
+                    <!-- Campus images will be loaded here -->
+                </div>
+            </div>
+            <div class="tab-pane fade" id="events" role="tabpanel">
+                <div class="row g-3" id="eventsImagesGrid">
+                    <!-- Events images will be loaded here -->
+                </div>
+            </div>
+            <div class="tab-pane fade" id="sports" role="tabpanel">
+                <div class="row g-3" id="sportsImagesGrid">
+                    <!-- Sports images will be loaded here -->
+                </div>
+            </div>
+            <div class="tab-pane fade" id="academics" role="tabpanel">
+                <div class="row g-3" id="academicsImagesGrid">
+                    <!-- Academics images will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load gallery images from database
+        async function loadGalleryImages() {
+            try {
+                const response = await fetch('/admin/gallery/api');
+                const images = await response.json();
+
+                console.log('Loaded images:', images.length);
+
+                // Update stats
+                document.getElementById('totalImages').textContent = images.length;
+                document.getElementById('campusImages').textContent = images.filter(img => img.category === 'campus').length;
+                document.getElementById('eventsImages').textContent = images.filter(img => img.category === 'events').length;
+                document.getElementById('sportsImages').textContent = images.filter(img => img.category === 'sports').length;
+
+                // Render images
+                renderGalleryImages(images);
+            } catch (error) {
+                console.error('Error loading gallery images:', error);
+                // Show error message
+                const allGrid = document.getElementById('allImagesGrid');
+                allGrid.innerHTML = '<div class="col-12"><div class="alert alert-warning">Error loading images. Please try again.</div></div>';
+            }
+        }
+
+        function renderGalleryImages(images) {
+            const allGrid = document.getElementById('allImagesGrid');
+            const campusGrid = document.getElementById('campusImagesGrid');
+            const eventsGrid = document.getElementById('eventsImagesGrid');
+            const sportsGrid = document.getElementById('sportsImagesGrid');
+            const academicsGrid = document.getElementById('academicsImagesGrid');
+
+            // Clear existing content
+            allGrid.innerHTML = '';
+            campusGrid.innerHTML = '';
+            eventsGrid.innerHTML = '';
+            sportsGrid.innerHTML = '';
+            academicsGrid.innerHTML = '';
+
+            if (images.length === 0) {
+                allGrid.innerHTML = '<div class="col-12"><div class="alert alert-info">No images found. Add your first image!</div></div>';
+                return;
+            }
+
+            images.forEach(image => {
+                const imageCard = createImageCard(image);
+                allGrid.appendChild(imageCard.cloneNode(true));
+                
+                if (image.category === 'campus') campusGrid.appendChild(imageCard);
+                if (image.category === 'events') eventsGrid.appendChild(imageCard);
+                if (image.category === 'sports') sportsGrid.appendChild(imageCard);
+                if (image.category === 'academics') academicsGrid.appendChild(imageCard);
+            });
+        }
+
+        function createImageCard(image) {
+            const col = document.createElement('div');
+            col.className = 'col-md-6 col-lg-4';
+            
+            col.innerHTML = `
+                <div class="gallery-image-card">
+                    <img src="/images/${image.filename}" alt="${image.title}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y4ZjlmYSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNjY3Ij5JbWFnZSBOb3QgRm91bmQ8L3RleHQ+PC9zdmc+'">
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-1">${image.title}</h6>
+                        <p class="card-text small text-muted mb-1">${image.description || 'No description'}</p>
+                        <span class="badge bg-primary">${image.category}</span>
+                        <div class="small text-muted mt-1">
+                            <i class="bi bi-clock"></i> ${new Date(image.created_at).toLocaleDateString()}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return col;
+        }
+
+        // Load images on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGalleryImages();
+        });
+    </script>
+</body>
+</html>

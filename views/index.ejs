@@ -1,0 +1,296 @@
+<%- include('partials/frontend-header', { currentPage: 'home' }) %>
+
+  <!-- Hero Section -->
+  <section class="hero bg-primary text-white py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h1 class="display-4 fw-bold mb-4">Welcome to <span class="text-warning">ST School</span></h1>
+          <p class="lead mb-4">
+            Empowering students with modern technology and quality education.
+            Join thousands of learners in our innovative educational platform.
+          </p>
+          <div class="hero-stats mb-4">
+            <div class="row g-3">
+              <div class="col-4">
+                <div class="text-center">
+                  <h3 class="fw-bold">10,000+</h3>
+                  <p class="small mb-0">Students</p>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="text-center">
+                  <h3 class="fw-bold">500+</h3>
+                  <p class="small mb-0">Courses</p>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="text-center">
+                  <h3 class="fw-bold">99%</h3>
+                  <p class="small mb-0">Satisfaction</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cta-buttons">
+            <a href="/admin/signup" class="btn btn-warning btn-lg me-3">
+              <i class="bi bi-rocket-takeoff me-2"></i>Get Started Free
+            </a>
+            <a href="/admin/login" class="btn btn-light btn-lg">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Login to Account
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-image text-center">
+            <img src="/images/hero-banner.svg" class="img-fluid rounded shadow-lg floating" alt="ST School Hero">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold">Why Choose ST School?</h2>
+        <p class="lead text-muted">Discover features that make learning with us exceptional</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-shield-check text-primary fs-1 mb-3 d-block"></i>
+              <h5 class="card-title">Secure Authentication</h5>
+              <p class="card-text text-muted">Advanced security measures to protect your account and data</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-phone text-success fs-1 mb-3 d-block"></i>
+              <h5 class="card-title">Mobile Friendly</h5>
+              <p class="card-text text-muted">Learn on any device - desktop, tablet, or mobile phone</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-lightning text-warning fs-1 mb-3 d-block"></i>
+              <h5 class="card-title">Fast & Reliable</h5>
+              <p class="card-text text-muted">Lightning-fast performance with 99.9% uptime guarantee</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-mortarboard text-info fs-1 mb-3 d-block"></i>
+              <h5 class="card-title">Expert Instructors</h5>
+              <p class="card-text text-muted">Learn from industry professionals and experienced educators</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-graph-up-arrow text-danger fs-1 mb-3 d-block"></i>
+              <h5 class="card-title">Progress Tracking</h5>
+              <p class="card-text text-muted">Detailed analytics and progress reports for every course</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-star text-secondary fs-1 mb-3 d-block"></i>
+              <h5 class="card-title">Quality Content</h5>
+              <p class="card-text text-muted">High-quality, up-to-date content designed for modern learners</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="bg-light py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">Explore Our Campus</h2>
+        <p class="lead text-muted mb-0">Take a virtual tour of our modern facilities and vibrant community</p>
+        <div class="divider mx-auto mt-3"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="campus-card h-100">
+            <div class="campus-image">
+              <img src="/images/campus-main.svg" class="campus-img" alt="Main School Building">
+            </div>
+            <div class="campus-content">
+              <h5 class="campus-title">Main Building</h5>
+              <p class="campus-description">State-of-the-art facilities with modern classrooms and laboratories</p>
+              <div class="campus-features">
+                <span class="feature-tag"><i class="bi bi-building"></i> 3 Floors</span>
+                <span class="feature-tag"><i class="bi bi-lamp"></i> Smart Classrooms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="campus-card h-100">
+            <div class="campus-image">
+              <img src="/images/campus-playground.svg" class="campus-img" alt="Playground">
+            </div>
+            <div class="campus-content">
+              <h5 class="campus-title">Playground</h5>
+              <p class="campus-description">Spacious outdoor area for sports, games, and recreational activities</p>
+              <div class="campus-features">
+                <span class="feature-tag"><i class="bi bi-balloon"></i> Fun Zone</span>
+                <span class="feature-tag"><i class="bi bi-trophy"></i> Sports</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="campus-card h-100">
+            <div class="campus-image">
+              <img src="/images/campus-classroom.svg" class="campus-img" alt="Modern Classroom">
+            </div>
+            <div class="campus-content">
+              <h5 class="campus-title">Smart Classrooms</h5>
+              <p class="campus-description">Technology-enabled learning spaces with interactive teaching tools</p>
+              <div class="campus-features">
+                <span class="feature-tag"><i class="bi bi-pc-display"></i> Digital</span>
+                <span class="feature-tag"><i class="bi bi-wifi"></i> Connected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="campus-card h-100">
+            <div class="campus-image">
+              <img src="/images/campus-transport.svg" class="campus-img" alt="School Transport">
+            </div>
+            <div class="campus-content">
+              <h5 class="campus-title">Transport Facility</h5>
+              <p class="campus-description">Safe and reliable transportation covering all major routes</p>
+              <div class="campus-features">
+                <span class="feature-tag"><i class="bi bi-shield-check"></i> Safe</span>
+                <span class="feature-tag"><i class="bi bi-geo-alt"></i> All Routes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="bg-primary text-white py-5">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="display-5 fw-bold mb-4">Ready to Start Your Learning Journey?</h2>
+        <p class="lead mb-4">Join thousands of students who are already learning with ST School</p>
+        <div class="cta-buttons">
+          <a href="/admin/signup" class="btn btn-warning btn-lg me-3">
+            <i class="bi bi-person-plus me-2"></i>Create Your Account
+          </a>
+          <a href="/admin/login" class="btn btn-light btn-lg">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* Campus Cards Styles */
+    .campus-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    
+    .campus-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .campus-image {
+      height: 200px;
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .campus-img {
+      width: 90%;
+      height: 90%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    
+    .campus-card:hover .campus-img {
+      transform: scale(1.05);
+    }
+    
+    .campus-content {
+      padding: 25px;
+    }
+    
+    .campus-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 12px;
+    }
+    
+    .campus-description {
+      color: #6b7280;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    
+    .campus-features {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .feature-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    
+    .feature-tag i {
+      font-size: 0.75rem;
+    }
+    
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 2px;
+    }
+  </style>
+
+<%- include('partials/frontend-footer') %>
+

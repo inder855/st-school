@@ -1,0 +1,270 @@
+<%- include('../partials/header', { currentPage: typeof currentPage !== 'undefined' ? currentPage : 'settings' }) %>
+<%- include('../partials/sidebar', { currentPage: typeof currentPage !== 'undefined' ? currentPage : 'settings' }) %>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 px-4 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h3 mb-0">
+                        <i class="bi bi-gear me-2"></i>School Settings
+                    </h1>
+                </div>
+
+                <% if (message) { %>
+                    <div class="alert alert-success" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <%= message %>
+                    </div>
+                <% } %>
+
+                <% if (error) { %>
+                    <div class="alert alert-danger" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <!-- Settings Form -->
+                <div class="card">
+                    <div class="card-body">
+                        <form action="/admin/settings/update" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                            <div class="row">
+                                <!-- Basic Information -->
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">
+                                        <i class="bi bi-building me-2"></i>Basic Information
+                                    </h5>
+
+                                    <div class="mb-3">
+                                        <label for="school_name" class="form-label">School Name *</label>
+                                        <input type="text" class="form-control" id="school_name" name="school_name"
+                                               value="<%= settings ? settings.school_name : 'St School' %>" required>
+                                        <div class="invalid-feedback">
+                                            Please provide a school name.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="school_location" class="form-label">School Location</label>
+                                        <input type="text" class="form-control" id="school_location" name="school_location"
+                                               value="<%= settings ? settings.school_location : '' %>"
+                                               placeholder="City, State, Country">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="principal_name" class="form-label">Principal Name</label>
+                                        <input type="text" class="form-control" id="principal_name" name="principal_name"
+                                               value="<%= settings ? settings.principal_name : '' %>">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="established_year" class="form-label">Established Year</label>
+                                        <input type="number" class="form-control" id="established_year" name="established_year"
+                                               value="<%= settings ? settings.established_year : '' %>"
+                                               min="1900" max="<%= new Date().getFullYear() %>">
+                                    </div>
+                                </div>
+
+                                <!-- Contact Information -->
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">
+                                        <i class="bi bi-telephone me-2"></i>Contact Information
+                                    </h5>
+
+                                    <div class="mb-3">
+                                        <label for="contact_number" class="form-label">Contact Number</label>
+                                        <input type="tel" class="form-control" id="contact_number" name="contact_number"
+                                               value="<%= settings ? settings.contact_number : '' %>"
+                                               placeholder="+91-XXXXXXXXXX">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="email_address" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email_address" name="email_address"
+                                               value="<%= settings ? settings.email_address : '' %>"
+                                               placeholder="info@stschool.com">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="website" class="form-label">Website</label>
+                                        <input type="url" class="form-control" id="website" name="website"
+                                               value="<%= settings ? settings.website : '' %>"
+                                               placeholder="https://www.stschool.com">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- School Hours -->
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">
+                                        <i class="bi bi-clock me-2"></i>School Hours
+                                    </h5>
+
+                                    <div class="mb-3">
+                                        <label for="school_time_start" class="form-label">School Start Time</label>
+                                        <input type="time" class="form-control" id="school_time_start" name="school_time_start"
+                                               value="<%= settings ? settings.school_time_start : '08:00' %>">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="school_time_end" class="form-label">School End Time</label>
+                                        <input type="time" class="form-control" id="school_time_end" name="school_time_end"
+                                               value="<%= settings ? settings.school_time_end : '15:00' %>">
+                                    </div>
+                                </div>
+
+                                <!-- Address -->
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">
+                                        <i class="bi bi-geo-alt me-2"></i>Address
+                                    </h5>
+
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">Complete Address</label>
+                                        <textarea class="form-control" id="address" name="address" rows="4"
+                                                  placeholder="Enter complete school address"><%= settings ? settings.address : '' %></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Logo Upload -->
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">
+                                        <i class="bi bi-image me-2"></i>School Logo
+                                    </h5>
+
+                                    <% if (settings && settings.school_logo) { %>
+                                        <div class="mb-3">
+                                            <label class="form-label">Current Logo:</label>
+                                            <div>
+                                                <img src="<%= settings.school_logo %>" alt="School Logo" class="img-thumbnail" style="max-width: 150px; max-height: 150px;">
+                                            </div>
+                                        </div>
+                                    <% } %>
+
+                                    <div class="mb-3">
+                                        <label for="school_logo_file" class="form-label">Upload New Logo</label>
+                                        <input type="file" class="form-control" id="school_logo_file" name="school_logo_file"
+                                               accept="image/*">
+                                        <div class="form-text">
+                                            Upload a new school logo image (PNG, JPG, JPEG). Max size: 2MB.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="school_logo" class="form-label">Or Logo URL</label>
+                                        <input type="url" class="form-control" id="school_logo" name="school_logo"
+                                               value="<%= settings ? settings.school_logo : '' %>"
+                                               placeholder="https://example.com/logo.png">
+                                        <div class="form-text">
+                                            Alternatively, enter the URL of your school logo image.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">
+                                        <i class="bi bi-tree me-2"></i>Playground Image
+                                    </h5>
+
+                                    <% if (settings && settings.playground_image) { %>
+                                        <div class="mb-3">
+                                            <label class="form-label">Current Playground Image:</label>
+                                            <div>
+                                                <img src="<%= settings.playground_image %>" alt="Playground" class="img-thumbnail" style="max-width: 150px; max-height: 150px;">
+                                            </div>
+                                        </div>
+                                    <% } %>
+
+                                    <div class="mb-3">
+                                        <label for="playground_image_file" class="form-label">Upload New Playground Image</label>
+                                        <input type="file" class="form-control" id="playground_image_file" name="playground_image_file"
+                                               accept="image/*">
+                                        <div class="form-text">
+                                            Upload a playground image (PNG, JPG, JPEG). Max size: 2MB.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="playground_image" class="form-label">Or Playground Image URL</label>
+                                        <input type="url" class="form-control" id="playground_image" name="playground_image"
+                                               value="<%= settings ? settings.playground_image : '' %>"
+                                               placeholder="https://example.com/playground.jpg">
+                                        <div class="form-text">
+                                            Alternatively, enter the URL of your playground image.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle me-2"></i>Save Settings
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-counterclockwise me-2"></i>Reset Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Settings Preview -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-eye me-2"></i>Settings Preview
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>School Information</h6>
+                                <p class="mb-1"><strong>Name:</strong> <span id="preview-name"><%= settings ? settings.school_name : 'St School' %></span></p>
+                                <p class="mb-1"><strong>Location:</strong> <span id="preview-location"><%= settings ? settings.school_location : 'Not set' %></span></p>
+                                <p class="mb-1"><strong>Principal:</strong> <span id="preview-principal"><%= settings ? settings.principal_name : 'Not set' %></span></p>
+                                <p class="mb-0"><strong>Established:</strong> <span id="preview-year"><%= settings ? settings.established_year : 'Not set' %></span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Contact Information</h6>
+                                <p class="mb-1"><strong>Phone:</strong> <span id="preview-phone"><%= settings ? settings.contact_number : 'Not set' %></span></p>
+                                <p class="mb-1"><strong>Email:</strong> <span id="preview-email"><%= settings ? settings.email_address : 'Not set' %></span></p>
+                                <p class="mb-1"><strong>Website:</strong> <span id="preview-website"><%= settings ? settings.website : 'Not set' %></span></p>
+                                <p class="mb-0"><strong>Hours:</strong> <span id="preview-hours"><%= settings ? `${settings.school_time_start} - ${settings.school_time_end}` : '8:00 AM - 3:00 PM' %></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Live preview updates
+        document.querySelectorAll('input, textarea').forEach(element => {
+            element.addEventListener('input', function() {
+                const fieldName = this.name;
+                const value = this.value || 'Not set';
+
+                // Update preview elements
+                const previewElement = document.getElementById(`preview-${fieldName.replace('_', '-')}`);
+                if (previewElement) {
+                    previewElement.textContent = value;
+                }
+
+                // Special handling for time fields
+                if (fieldName === 'school_time_start' || fieldName === 'school_time_end') {
+                    const start = document.getElementById('school_time_start').value || '08:00';
+                    const end = document.getElementById('school_time_end').value || '15:00';
+                    document.getElementById('preview-hours').textContent = `${start} - ${end}`;
+                }
+            });
+        });
+    </script>
+
+<%- include('../partials/footer') %>

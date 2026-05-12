@@ -1,0 +1,569 @@
+<%- include('../partials/header', { currentPage: typeof currentPage !== 'undefined' ? currentPage : 'staff' }) %>
+<%- include('../partials/sidebar', { currentPage: typeof currentPage !== 'undefined' ? currentPage : 'staff' }) %>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 px-4 main-content">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">
+                            <i class="bi bi-person-badge-fill text-primary me-2"></i>School Staff Management
+                        </h1>
+                        <p class="text-muted mb-0">Manage teachers, administrators, and support staff</p>
+                    </div>
+                    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#addStaffModal">
+                        <i class="bi bi-plus-circle me-2"></i>Add Staff Member
+                    </button>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-people-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= staff ? staff.length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Total Staff</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-check-circle-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= staff ? staff.filter(s => s.status === 'Active').length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Active Staff</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-mortarboard-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= staff ? staff.filter(s => s.designation === 'Teacher').length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Teachers</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="avatar mx-auto mb-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-gear-fill text-white fs-4"></i>
+                                </div>
+                                <h4 class="mb-1"><%= staff ? staff.filter(s => s.designation !== 'Teacher').length : 0 %></h4>
+                                <p class="text-muted mb-0 small">Support Staff</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <% if (error) { %>
+                    <div class="alert alert-danger border-0 shadow-sm" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <!-- Search and Filter Bar -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    <input type="text" class="form-control border-start-0 ps-0" id="searchInput" placeholder="Search staff...">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="designationFilter">
+                                    <option value="">All Designations</option>
+                                    <option value="Principal">Principal</option>
+                                    <option value="Vice Principal">Vice Principal</option>
+                                    <option value="Teacher">Teacher</option>
+                                    <option value="Librarian">Librarian</option>
+                                    <option value="Accountant">Accountant</option>
+                                    <option value="Clerk">Clerk</option>
+                                    <option value="Peon">Peon</option>
+                                    <option value="Security Guard">Security Guard</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="departmentFilter">
+                                    <option value="">All Departments</option>
+                                    <option value="Administration">Administration</option>
+                                    <option value="Academic">Academic</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Science">Science</option>
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi</option>
+                                    <option value="Social Studies">Social Studies</option>
+                                    <option value="Arts">Arts</option>
+                                    <option value="Physical Education">Physical Education</option>
+                                    <option value="Library">Library</option>
+                                    <option value="Accounts">Accounts</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select class="form-select" id="statusFilter">
+                                    <option value="">All Status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Staff Table -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="bi bi-table me-2 text-primary"></i>All Staff Members
+                            </h5>
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="exportBtn">
+                                    <i class="bi bi-download me-1"></i>Export
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="printBtn">
+                                    <i class="bi bi-printer me-1"></i>Print
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="staffTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="border-0 fw-semibold py-3 px-4">
+                                            <input type="checkbox" class="form-check-input" id="selectAll">
+                                        </th>
+                                        <th class="border-0 fw-semibold py-3">Staff ID</th>
+                                        <th class="border-0 fw-semibold py-3">Name</th>
+                                        <th class="border-0 fw-semibold py-3">Designation</th>
+                                        <th class="border-0 fw-semibold py-3">Department</th>
+                                        <th class="border-0 fw-semibold py-3">Phone</th>
+                                        <th class="border-0 fw-semibold py-3">Salary</th>
+                                        <th class="border-0 fw-semibold py-3">Status</th>
+                                        <th class="border-0 fw-semibold py-3 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (staff && staff.length > 0) { %>
+                                        <% staff.forEach(member => { %>
+                                            <tr class="align-middle">
+                                                <td class="px-4">
+                                                    <input type="checkbox" class="form-check-input staff-checkbox" value="<%= member.id %>">
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="avatar me-3" style="width: 35px; height: 35px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                            <span class="text-white fw-bold text-xs"><%= member.name ? member.name.charAt(0).toUpperCase() : 'S' %></span>
+                                                        </div>
+                                                        <span class="fw-medium"><%= member.staff_id %></span>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div>
+                                                        <div class="fw-medium"><%= member.name %></div>
+                                                        <small class="text-muted"><%= member.email || 'No email' %></small>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-primary-subtle text-primary"><%= member.designation %></span>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-info-subtle text-info"><%= member.department || 'N/A' %></span>
+                                                </td>
+                                                <td>
+                                                    <% if (member.phone) { %>
+                                                        <a href="tel:<%= member.phone %>" class="text-decoration-none">
+                                                            <%= member.phone %>
+                                                        </a>
+                                                    <% } else { %>
+                                                        N/A
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <span class="fw-medium">₹<%= member.salary ? member.salary.toLocaleString() : 'N/A' %></span>
+                                                </td>
+                                                <td>
+                                                    <span class="badge <%= member.status === 'Active' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' %>">
+                                                        <i class="bi bi-circle-fill me-1 small"></i><%= member.status %>
+                                                    </span>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary" title="View Details" data-staff-id="<%= member.id %>">
+                                                            <i class="bi bi-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-warning" title="Edit" data-staff-id="<%= member.id %>">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger" title="Delete" data-staff-id="<%= member.id %>">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        <% }); %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="9" class="text-center py-5">
+                                                <div class="empty-state">
+                                                    <div class="avatar mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                        <i class="bi bi-person-badge text-muted fs-1"></i>
+                                                    </div>
+                                                    <h5 class="text-muted">No Staff Members Found</h5>
+                                                    <p class="text-muted mb-4">Get started by adding your first staff member to the system.</p>
+                                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStaffModal">
+                                                        <i class="bi bi-plus-circle me-2"></i>Add Staff Member
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <% if (staff && staff.length > 0) { %>
+                        <div class="card-footer bg-white border-top-0">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <small class="text-muted">Showing <%= staff.length %> of <%= staff.length %> staff members</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <nav aria-label="Staff pagination">
+                                        <ul class="pagination pagination-sm justify-content-end mb-0">
+                                            <li class="page-item disabled">
+                                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                            </li>
+                                            <li class="page-item active">
+                                                <a class="page-link" href="#">1</a>
+                                            </li>
+                                            <li class="page-item disabled">
+                                                <a class="page-link" href="#">Next</a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Staff Modal -->
+    <div class="modal fade" id="addStaffModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-plus-circle me-2"></i>Add Staff Member
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form action="/admin/staff/add" method="POST" class="needs-validation" novalidate>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="staff_id" class="form-label">Staff ID *</label>
+                                    <input type="text" class="form-control" id="staff_id" name="staff_id"
+                                           placeholder="e.g., STF2024001" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid staff ID.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" name="name"
+                                           placeholder="Enter full name" required minlength="2">
+                                    <div class="invalid-feedback">
+                                        Full name must be at least 2 characters long.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" name="email"
+                                           placeholder="staff@example.com" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid email address.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone"
+                                           placeholder="+91-XXXXXXXXXX" pattern="[0-9+\-\s]{10,15}">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid phone number.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="date_of_birth" class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="date_of_birth" name="date_of_birth">
+                                    <div class="invalid-feedback">
+                                        Please select a valid date of birth.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="gender" class="form-label">Gender *</label>
+                                    <select class="form-select" id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a gender.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="designation" class="form-label">Designation *</label>
+                                    <select class="form-select" id="designation" name="designation" required>
+                                        <option value="">Select Designation</option>
+                                        <option value="Principal">Principal</option>
+                                        <option value="Vice Principal">Vice Principal</option>
+                                        <option value="Teacher">Teacher</option>
+                                        <option value="Librarian">Librarian</option>
+                                        <option value="Accountant">Accountant</option>
+                                        <option value="Clerk">Clerk</option>
+                                        <option value="Peon">Peon</option>
+                                        <option value="Security Guard">Security Guard</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a designation.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="department" class="form-label">Department</label>
+                                    <select class="form-select" id="department" name="department">
+                                        <option value="">Select Department</option>
+                                        <option value="Administration">Administration</option>
+                                        <option value="Academic">Academic</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Science">Science</option>
+                                        <option value="English">English</option>
+                                        <option value="Hindi">Hindi</option>
+                                        <option value="Social Studies">Social Studies</option>
+                                        <option value="Arts">Arts</option>
+                                        <option value="Physical Education">Physical Education</option>
+                                        <option value="Library">Library</option>
+                                        <option value="Accounts">Accounts</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="salary" class="form-label">Salary (₹)</label>
+                                    <input type="number" class="form-control" id="salary" name="salary"
+                                           placeholder="50000" min="0">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid salary amount.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="qualification" class="form-label">Qualification</label>
+                                    <input type="text" class="form-control" id="qualification" name="qualification"
+                                           placeholder="B.Ed, M.Sc, etc.">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="experience_years" class="form-label">Experience (Years)</label>
+                                    <input type="number" class="form-control" id="experience_years" name="experience_years"
+                                           placeholder="5" min="0">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid number of years.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="2"
+                                      placeholder="Enter complete address"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Staff Member</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function() {
+            'use strict';
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+
+        // Auto-generate staff ID
+        document.getElementById('name').addEventListener('input', function() {
+            const name = this.value.trim();
+            if (name && !document.getElementById('staff_id').value) {
+                const initials = name.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
+                const timestamp = Date.now().toString().slice(-4);
+                document.getElementById('staff_id').value = `STF${timestamp}${initials}`;
+            }
+        });
+    </script>
+    <script>
+        // Search and Filter Functionality for Staff
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const designationFilter = document.getElementById('designationFilter');
+            const departmentFilter = document.getElementById('departmentFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const staffTable = document.getElementById('staffTable');
+            const rows = staffTable.querySelectorAll('tbody tr');
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const staffCheckboxes = document.querySelectorAll('.staff-checkbox');
+
+            // Search functionality
+            searchInput.addEventListener('input', filterTable);
+            designationFilter.addEventListener('change', filterTable);
+            departmentFilter.addEventListener('change', filterTable);
+            statusFilter.addEventListener('change', filterTable);
+
+            function filterTable() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const designationValue = designationFilter.value;
+                const departmentValue = departmentFilter.value;
+                const statusValue = statusFilter.value;
+
+                rows.forEach(row => {
+                    if (row.cells.length > 1) { // Skip empty state row
+                        const staffId = row.cells[1].textContent.toLowerCase();
+                        const name = row.cells[2].textContent.toLowerCase();
+                        const designationText = row.cells[3].textContent.toLowerCase();
+                        const departmentText = row.cells[4].textContent.toLowerCase();
+                        const statusText = row.cells[7].textContent.toLowerCase();
+
+                        const matchesSearch = staffId.includes(searchTerm) || name.includes(searchTerm);
+                        const matchesDesignation = !designationValue || designationText.includes(designationValue.toLowerCase());
+                        const matchesDepartment = !departmentValue || departmentText.includes(departmentValue.toLowerCase());
+                        const matchesStatus = !statusValue || statusText.includes(statusValue.toLowerCase());
+
+                        row.style.display = matchesSearch && matchesDesignation && matchesDepartment && matchesStatus ? '' : 'none';
+                    }
+                });
+            }
+
+            // Select all functionality
+            selectAllCheckbox.addEventListener('change', function() {
+                staffCheckboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+            });
+
+            // Individual checkbox change
+            staffCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checkedBoxes = document.querySelectorAll('.staff-checkbox:checked');
+                    selectAllCheckbox.checked = checkedBoxes.length === staffCheckboxes.length;
+                    selectAllCheckbox.indeterminate = checkedBoxes.length > 0 && checkedBoxes.length < staffCheckboxes.length;
+                });
+            });
+
+            // Action buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('[data-staff-id]')) {
+                    const button = e.target.closest('[data-staff-id]');
+                    const staffId = button.getAttribute('data-staff-id');
+
+                    if (button.classList.contains('btn-outline-danger')) {
+                        // Delete action
+                        if (confirm('Are you sure you want to delete this staff member?')) {
+                            window.location.href = `/admin/staff/delete/${staffId}`;
+                        }
+                    } else if (button.classList.contains('btn-outline-primary')) {
+                        // View action
+                        window.location.href = `/admin/staff/view/${staffId}`;
+                    } else if (button.classList.contains('btn-outline-warning')) {
+                        // Edit action
+                        window.location.href = `/admin/staff/edit/${staffId}`;
+                    }
+                }
+            });
+
+            // Export functionality
+            document.getElementById('exportBtn').addEventListener('click', function() {
+                const rows = Array.from(staffTable.querySelectorAll('tbody tr')).filter(row =>
+                    row.style.display !== 'none' && row.cells.length > 1
+                );
+
+                if (rows.length === 0) {
+                    alert('No data to export');
+                    return;
+                }
+
+                let csv = 'Staff ID,Name,Designation,Department,Phone,Salary,Status\n';
+                rows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    const data = [
+                        cells[1].textContent.trim(),
+                        cells[2].querySelector('.fw-medium').textContent.trim(),
+                        cells[3].textContent.trim(),
+                        cells[4].textContent.trim(),
+                        cells[5].textContent.trim(),
+                        cells[6].textContent.trim(),
+                        cells[7].textContent.trim()
+                    ];
+                    csv += data.join(',') + '\n';
+                });
+
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'staff.csv';
+                a.click();
+                window.URL.revokeObjectURL(url);
+            });
+
+            // Print functionality
+            document.getElementById('printBtn').addEventListener('click', function() {
+                window.print();
+            });
+        });
+    </script>
+<%- include('../partials/footer') %>

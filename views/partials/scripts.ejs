@@ -1,0 +1,38 @@
+<script>
+    (function() {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.prototype.slice.call(forms).forEach(function(form) {
+            form.classList.remove('was-validated'); // Ensure no validation on load
+            setTimeout(() => form.classList.remove('was-validated'), 100); // Extra ensure
+            form.addEventListener('submit', function(event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+
+            // Remove validation on input to prevent premature error display
+            const inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(function(input) {
+                input.addEventListener('input', function() {
+                    if (form.classList.contains('was-validated')) {
+                        form.classList.remove('was-validated');
+                    }
+                });
+            });
+        });
+
+        // Reset validation when modals are shown
+        const modals = document.querySelectorAll('.modal');
+        modals.forEach(function(modal) {
+            modal.addEventListener('show.bs.modal', function() {
+                const formsInModal = modal.querySelectorAll('.needs-validation');
+                formsInModal.forEach(function(form) {
+                    form.classList.remove('was-validated');
+                });
+            });
+        });
+    })();
+</script>

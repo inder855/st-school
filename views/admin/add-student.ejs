@@ -1,0 +1,209 @@
+<%- include('../partials/header', { currentPage: typeof currentPage !== 'undefined' ? currentPage : 'add-student' }) %>
+<%- include('../partials/sidebar', { currentPage: typeof currentPage !== 'undefined' ? currentPage : 'add-student' }) %>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 px-4 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h3 mb-0">
+                        <i class="bi bi-plus-circle me-2"></i>Add New Student
+                    </h1>
+                    <a href="/admin/students" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Students
+                    </a>
+                </div>
+
+                <% if (error) { %>
+                    <div class="alert alert-danger" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <!-- Add Student Form -->
+                <div class="card">
+                    <div class="card-body">
+                        <form action="/admin/students/add" method="POST" class="needs-validation" novalidate>
+                            <div class="row">
+                                <!-- Student Information -->
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Student Information</h5>
+
+                                    <div class="mb-3">
+                                        <label for="student_id" class="form-label">Student ID *</label>
+                                        <input type="text" class="form-control" id="student_id" name="student_id"
+                                               placeholder="e.g., ST2024001" required>
+                                        <div class="invalid-feedback">
+                                            Please provide a valid student ID.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="name" name="name"
+                                               placeholder="Enter full name" required minlength="2">
+                                        <div class="invalid-feedback">
+                                            Full name must be at least 2 characters long.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" name="email"
+                                               placeholder="student@example.com">
+                                        <div class="invalid-feedback">
+                                            Please provide a valid email address.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" id="phone" name="phone"
+                                               placeholder="+91-XXXXXXXXXX" pattern="[0-9+\-\s]{10,15}">
+                                        <div class="invalid-feedback">
+                                            Please provide a valid phone number.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="date_of_birth" class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="date_of_birth" name="date_of_birth">
+                                        <div class="invalid-feedback">
+                                            Please select a valid date of birth.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="gender" class="form-label">Gender *</label>
+                                        <select class="form-select" id="gender" name="gender" required>
+                                            <option value="">Select Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Please select a gender.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Academic Information -->
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Academic Information</h5>
+
+                                    <div class="mb-3">
+                                        <label for="class" class="form-label">Class</label>
+                                        <select class="form-select" id="class" name="class">
+                                            <option value="">Select Class</option>
+                                            <option value="Nursery">Nursery</option>
+                                            <option value="LKG">LKG</option>
+                                            <option value="UKG">UKG</option>
+                                            <% for(let i = 1; i <= 12; i++) { %>
+                                                <option value="Class <%= i %>">Class <%= i %></option>
+                                            <% } %>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="section" class="form-label">Section</label>
+                                        <select class="form-select" id="section" name="section">
+                                            <option value="">Select Section</option>
+                                            <option value="A">A</option>
+                                            <option value="B">B</option>
+                                            <option value="C">C</option>
+                                            <option value="D">D</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Parent Information -->
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <h5 class="mb-3">Parent/Guardian Information</h5>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="parent_name" class="form-label">Parent Name</label>
+                                        <input type="text" class="form-control" id="parent_name" name="parent_name"
+                                               placeholder="Enter parent/guardian name" minlength="2">
+                                        <div class="invalid-feedback">
+                                            Parent name must be at least 2 characters long.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="parent_phone" class="form-label">Parent Phone</label>
+                                        <input type="tel" class="form-control" id="parent_phone" name="parent_phone"
+                                               placeholder="+91-XXXXXXXXXX" pattern="[0-9+\-\s]{10,15}">
+                                        <div class="invalid-feedback">
+                                            Please provide a valid parent phone number.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="parent_email" class="form-label">Parent Email</label>
+                                        <input type="email" class="form-control" id="parent_email" name="parent_email"
+                                               placeholder="parent@example.com">
+                                        <div class="invalid-feedback">
+                                            Please provide a valid parent email address.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">Address</label>
+                                        <textarea class="form-control" id="address" name="address" rows="3"
+                                                  placeholder="Enter complete address"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle me-2"></i>Save Student
+                                </button>
+                                <a href="/admin/students" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle me-2"></i>Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Bootstrap form validation
+        (function () {
+            'use strict'
+            const forms = document.querySelectorAll('form')
+            Array.prototype.slice.call(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+
+        // Auto-generate student ID
+        document.getElementById('name').addEventListener('input', function() {
+            const name = this.value.trim();
+            if (name && !document.getElementById('student_id').value) {
+                const initials = name.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
+                const timestamp = Date.now().toString().slice(-4);
+                document.getElementById('student_id').value = `ST${timestamp}${initials}`;
+            }
+        });
+    </script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,533 @@
+<%- include('../partials/frontend-header', { currentPage: 'events' }) %>
+
+  <!-- Events Hero Section -->
+  <section class="events-hero bg-primary text-white py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h1 class="display-4 fw-bold mb-4">School Events</h1>
+          <p class="lead mb-4">
+            Stay updated with our upcoming events, celebrations, and activities 
+            that make school life exciting and memorable.
+          </p>
+        </div>
+        <div class="col-lg-4">
+          <div class="text-center">
+            <img src="/images/events-hero-new.svg" class="img-fluid rounded shadow-lg" alt="School Events">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Events -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3 text-primary">Upcoming Events</h2>
+        <p class="lead mb-0 text-muted">Join us for these exciting upcoming activities</p>
+        <div class="divider mx-auto mt-3"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="event-card h-100">
+            <div class="event-image">
+              <img src="/images/event-sports.svg" class="event-img" alt="Annual Sports Day">
+            </div>
+            <div class="event-content">
+              <div class="event-header">
+                <h5 class="event-title">Annual Sports Day</h5>
+                <span class="event-date">March 15</span>
+              </div>
+              <div class="event-details">
+                <p class="event-info">
+                  <i class="bi bi-clock"></i>
+                  <span>9:00 AM - 4:00 PM</span>
+                </p>
+                <p class="event-info">
+                  <i class="bi bi-geo-alt"></i>
+                  <span>School Playground</span>
+                </p>
+                <p class="event-description">Annual sports competition with various athletic events and games.</p>
+              </div>
+              <div class="event-footer">
+                <span class="badge bg-sports">Sports</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="event-card h-100">
+            <div class="event-image">
+              <img src="/images/event-science.svg" class="event-img" alt="Science Exhibition">
+            </div>
+            <div class="event-content">
+              <div class="event-header">
+                <h5 class="event-title">Science Exhibition</h5>
+                <span class="event-date">March 20</span>
+              </div>
+              <div class="event-details">
+                <p class="event-info">
+                  <i class="bi bi-clock"></i>
+                  <span>10:00 AM - 3:00 PM</span>
+                </p>
+                <p class="event-info">
+                  <i class="bi bi-geo-alt"></i>
+                  <span>School Auditorium</span>
+                </p>
+                <p class="event-description">Students showcase their innovative science projects and experiments.</p>
+              </div>
+              <div class="event-footer">
+                <span class="badge bg-academic">Academic</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="event-card h-100">
+            <div class="event-image">
+              <img src="/images/event-cultural.svg" class="event-img" alt="Cultural Fest">
+            </div>
+            <div class="event-content">
+              <div class="event-header">
+                <h5 class="event-title">Cultural Fest</h5>
+                <span class="event-date">April 5</span>
+              </div>
+              <div class="event-details">
+                <p class="event-info">
+                  <i class="bi bi-clock"></i>
+                  <span>2:00 PM - 8:00 PM</span>
+                </p>
+                <p class="event-info">
+                  <i class="bi bi-geo-alt"></i>
+                  <span>School Ground</span>
+                </p>
+                <p class="event-description">Annual cultural festival with music, dance, and drama performances.</p>
+              </div>
+              <div class="event-footer">
+                <span class="badge bg-cultural">Cultural</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Past Events -->
+  <section class="bg-light py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3 text-primary">Recent Events</h2>
+        <p class="lead mb-0 text-muted">Memorable moments from our past celebrations</p>
+        <div class="divider mx-auto mt-3"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="past-event-card h-100">
+            <div class="past-event-image">
+              <img src="/images/event-republic.svg" class="past-event-img" alt="Republic Day Celebration">
+            </div>
+            <div class="past-event-content">
+              <h5 class="past-event-title">Republic Day Celebration</h5>
+              <p class="past-event-date">
+                <i class="bi bi-calendar"></i>
+                <span>January 26, 2026</span>
+              </p>
+              <p class="past-event-description">Patriotic celebration with flag hoisting and cultural programs.</p>
+              <div class="past-event-footer">
+                <span class="badge bg-national">National</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="past-event-card h-100">
+            <div class="past-event-image">
+              <img src="/images/event-christmas.svg" class="past-event-img" alt="Christmas Celebration">
+            </div>
+            <div class="past-event-content">
+              <h5 class="past-event-title">Christmas Celebration</h5>
+              <p class="past-event-date">
+                <i class="bi bi-calendar"></i>
+                <span>December 25, 2025</span>
+              </p>
+              <p class="past-event-description">Festive celebration with carols, skits, and gift exchange.</p>
+              <div class="past-event-footer">
+                <span class="badge bg-festival">Festival</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="past-event-card h-100">
+            <div class="past-event-image">
+              <img src="/images/event-teachers.svg" class="past-event-img" alt="Teachers' Day">
+            </div>
+            <div class="past-event-content">
+              <h5 class="past-event-title">Teachers' Day</h5>
+              <p class="past-event-date">
+                <i class="bi bi-calendar"></i>
+                <span>September 5, 2025</span>
+              </p>
+              <p class="past-event-description">Special day to honor and appreciate our dedicated teachers.</p>
+              <div class="past-event-footer">
+                <span class="badge bg-special">Special</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Calendar -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3 text-primary">Event Calendar</h2>
+        <p class="lead mb-0 text-muted">Complete schedule of all school events</p>
+        <div class="divider mx-auto mt-3"></div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="calendar-card shadow-sm">
+            <div class="calendar-header">
+              <h5 class="calendar-title">2026 Event Schedule</h5>
+            </div>
+            <div class="calendar-body">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead class="table-primary">
+                    <tr>
+                      <th>Date</th>
+                      <th>Event</th>
+                      <th>Category</th>
+                      <th>Venue</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>March 15</strong></td>
+                      <td>Annual Sports Day</td>
+                      <td><span class="badge bg-sports">Sports</span></td>
+                      <td>School Playground</td>
+                    </tr>
+                    <tr>
+                      <td><strong>March 20</strong></td>
+                      <td>Science Exhibition</td>
+                      <td><span class="badge bg-academic">Academic</span></td>
+                      <td>School Auditorium</td>
+                    </tr>
+                    <tr>
+                      <td><strong>April 5</strong></td>
+                      <td>Cultural Fest</td>
+                      <td><span class="badge bg-cultural">Cultural</span></td>
+                      <td>School Ground</td>
+                    </tr>
+                    <tr>
+                      <td><strong>April 15</strong></td>
+                      <td>Parent-Teacher Meeting</td>
+                      <td><span class="badge bg-meeting">Meeting</span></td>
+                      <td>Conference Hall</td>
+                    </tr>
+                    <tr>
+                      <td><strong>May 1</strong></td>
+                      <td>Labor Day Celebration</td>
+                      <td><span class="badge bg-holiday">Holiday</span></td>
+                      <td>School Campus</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* Event Cards Styles */
+    .event-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    
+    .event-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .event-image {
+      height: 200px;
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .event-img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    
+    .event-card:hover .event-img {
+      transform: scale(1.1);
+    }
+    
+    .event-content {
+      padding: 25px;
+    }
+    
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .event-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0;
+    }
+    
+    .event-date {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    
+    .event-details {
+      margin-bottom: 20px;
+    }
+    
+    .event-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+    
+    .event-info i {
+      color: #667eea;
+      font-size: 0.875rem;
+    }
+    
+    .event-description {
+      color: #4b5563;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+    
+    .event-footer {
+      display: flex;
+      justify-content: flex-start;
+    }
+    
+    /* Past Event Cards */
+    .past-event-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
+      opacity: 0.85;
+    }
+    
+    .past-event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      opacity: 1;
+    }
+    
+    .past-event-image {
+      height: 150px;
+      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .past-event-img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      opacity: 0.8;
+    }
+    
+    .past-event-content {
+      padding: 20px;
+    }
+    
+    .past-event-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+    
+    .past-event-date {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin-bottom: 10px;
+    }
+    
+    .past-event-date i {
+      color: #9ca3af;
+    }
+    
+    .past-event-description {
+      color: #6b7280;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      margin-bottom: 15px;
+    }
+    
+    .past-event-footer {
+      display: flex;
+      justify-content: flex-start;
+    }
+    
+    /* Badge Styles */
+    .badge {
+      padding: 6px 12px;
+      font-weight: 600;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .bg-sports {
+      background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    }
+    
+    .bg-academic {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    
+    .bg-cultural {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    
+    .bg-national {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    }
+    
+    .bg-festival {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    
+    .bg-special {
+      background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    }
+    
+    .bg-meeting {
+      background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    }
+    
+    .bg-holiday {
+      background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    }
+    
+    /* Calendar Styles */
+    .calendar-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+    
+    .calendar-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 25px;
+    }
+    
+    .calendar-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    
+    .calendar-body {
+      padding: 0;
+    }
+    
+    .table {
+      margin-bottom: 0;
+    }
+    
+    .table th {
+      font-weight: 600;
+      border-top: none;
+      padding: 15px;
+    }
+    
+    .table td {
+      padding: 15px;
+      vertical-align: middle;
+    }
+    
+    .table-hover tbody tr:hover {
+      background-color: #f8fafc;
+    }
+    
+    /* Common Styles */
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 2px;
+    }
+    
+    /* Hero Section Enhancement */
+    .events-hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .events-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.3;
+    }
+    
+    .events-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+
+<%- include('../partials/frontend-footer') %>
